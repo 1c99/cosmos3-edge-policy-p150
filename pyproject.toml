@@ -13,7 +13,7 @@ dependencies = ["torch>=2.4", "transformers>=5.12,<6", "diffusers>=0.38", "numpy
 
 [project.optional-dependencies]
 server = ["fastapi", "uvicorn", "pydantic>=2"]
-test = ["pytest", "httpx"]
+test = ["pytest", "httpx", "fastapi", "uvicorn", "pydantic>=2"]
 data = ["pandas", "pyarrow", "av"]
 
 [tool.setuptools.packages.find]

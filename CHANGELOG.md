@@ -2,6 +2,10 @@
 
 All notable changes to this port are listed here, per [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+- The `test` extra installs the server packages its host tests import, so CI runs them.
+
 ## [0.1.0] - 2026-12-23
 
 First public release. The device results are of 2026-12-15, scored on 2026-12-17.
