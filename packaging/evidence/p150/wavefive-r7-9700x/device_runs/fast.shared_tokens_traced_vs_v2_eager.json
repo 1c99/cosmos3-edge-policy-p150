@@ -1,0 +1,121 @@
+{
+ "profile": "fast",
+ "mode": "traced",
+ "seed": 0,
+ "layers": 28,
+ "runs": [
+  {
+   "sample": "droid_000001_0088",
+   "split": "gate",
+   "control": null,
+   "timing_ms": {
+    "vae_encode": 995.8,
+    "prefill": 58.9,
+    "host_in": 63.4,
+    "gen_pass": 1647.8,
+    "host_out": 34.2,
+    "denoise_total": 1765.8
+   },
+   "equal_to_eager": true
+  },
+  {
+   "sample": "droid_000002_0137",
+   "split": "gate",
+   "control": null,
+   "timing_ms": {
+    "vae_encode": 971.9,
+    "prefill": 60.3,
+    "host_in": 58.5,
+    "gen_pass": 1647.1,
+    "host_out": 33.1,
+    "denoise_total": 1757.3
+   },
+   "equal_to_eager": true
+  },
+  {
+   "sample": "droid_000003_0079",
+   "split": "gate",
+   "control": null,
+   "timing_ms": {
+    "vae_encode": 975.7,
+    "prefill": 60.6,
+    "host_in": 61.3,
+    "gen_pass": 1646.3,
+    "host_out": 34.0,
+    "denoise_total": 1759.9
+   },
+   "equal_to_eager": true
+  },
+  {
+   "sample": "droid_000007_0105",
+   "split": "gate",
+   "control": null,
+   "timing_ms": {
+    "vae_encode": 988.4,
+    "prefill": 60.0,
+    "host_in": 56.0,
+    "gen_pass": 1651.5,
+    "host_out": 33.9,
+    "denoise_total": 1762.2
+   },
+   "equal_to_eager": true
+  },
+  {
+   "sample": "droid_000008_0054",
+   "split": "gate",
+   "control": null,
+   "timing_ms": {
+    "vae_encode": 1010.8,
+    "prefill": 59.2,
+    "host_in": 58.7,
+    "gen_pass": 1652.0,
+    "host_out": 33.9,
+    "denoise_total": 1767.3
+   },
+   "equal_to_eager": true
+  },
+  {
+   "sample": "droid_000009_0074",
+   "split": "gate",
+   "control": null,
+   "timing_ms": {
+    "vae_encode": 999.2,
+    "prefill": 58.6,
+    "host_in": 54.9,
+    "gen_pass": 1649.9,
+    "host_out": 33.6,
+    "denoise_total": 1761.1
+   },
+   "equal_to_eager": true
+  },
+  {
+   "sample": "droid_000010_0049",
+   "split": "gate",
+   "control": null,
+   "timing_ms": {
+    "vae_encode": 1015.0,
+    "prefill": 59.4,
+    "host_in": 58.9,
+    "gen_pass": 1649.4,
+    "host_out": 34.1,
+    "denoise_total": 1764.9
+   },
+   "equal_to_eager": true
+  },
+  {
+   "sample": "droid_000011_0184",
+   "split": "gate",
+   "control": null,
+   "timing_ms": {
+    "vae_encode": 1041.2,
+    "prefill": 61.3,
+    "host_in": 61.6,
+    "gen_pass": 1649.1,
+    "host_out": 33.6,
+    "denoise_total": 1768.7
+   },
+   "equal_to_eager": true
+  }
+ ],
+ "load_s": 5.865968338002858
+}

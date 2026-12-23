@@ -1,0 +1,252 @@
+commit 62b1e132f27fe90a26c617fed515351d6da3a847
+2026-12-15T17:06:23+09:00 accurate eager
+2026-12-15 17:13:12.186 | error    |           Metal | Timeout detected (metal_context.cpp:809)
+2026-12-15 17:13:12.189 | critical |          Always | TT_THROW: Device 0: Timeout (10000 ms) waiting for physical cores to finish: 13-6, 11-7, 3-6, 10-5, 13-8, 1-9, 13-5, 11-2, 2-9, 4-9, 12-5, 3-10, 4-10, 12-6, 4-5, 3-5, 5-9, 1-3, 10-6, 2-5, 11-6, 13-9, 12-3, 3-8, 1-10, 13-4, 2-10, 12-4, 1-4, 5-6, 13-3, 10-4, 3-7, 11-5, 7-3, 6-7, 2-3, 4-7, 7-4, 4-6, 6-6, 2-2, 13-2, 11-3, 4-8, 6-9, 12-2, 10-2, 5-8
+2026-12-15 17:13:12.191 | critical |          Always | TT_THROW: Device 0 init: failed to initialize FW! Try resetting the board. (assert.hpp:104)
+Traceback (most recent call last):
+  File "~/ports/cosmos3-edge-policy-p150/code/scripts/e2e_device.py", line 128, in <module>
+    main()
+  File "~/ports/cosmos3-edge-policy-p150/code/scripts/e2e_device.py", line 85, in main
+    with open_p150(trace_region_size=TRACE_REGION if a.mode == "traced" else 0) as dev:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "~/ports/cosmos3-edge-policy-p150/code/tt_cosmos3_policy/_vendor/tt_med_common/device.py", line 76, in open_p150
+    device = ttnn.open_device(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: TT_THROW @ ~/tt-metal/tt_metal/impl/device/firmware/risc_firmware_initializer.cpp:1598: tt::exception
+info:
+Device 0 init: failed to initialize FW! Try resetting the board.
+backtrace:
+ --- void tt::assert::detail::tt_throw_impl<fmt::v11::fstring<int const&>, int>(char const*, int, char const*, char const*, fmt::v11::fstring<int const&> const&, int const&)
+ --- tt::tt_metal::RiscFirmwareInitializer::initialize_and_launch_firmware(int)
+ --- tt::tt_metal::RiscFirmwareInitializer::run_launch_phase(std::set<int, std::less<int>, std::allocator<int> > const&)
+ --- tt::tt_metal::MetalContext::initialize(tt::tt_metal::DispatchCoreConfig const&, unsigned char, std::vector<unsigned int, std::allocator<unsigned int> > const&, unsigned long, bool)
+ --- tt::tt_metal::MetalContext::initialize_device_manager(std::vector<int, std::allocator<int> > const&, unsigned char, unsigned long, unsigned long, tt::tt_metal::DispatchCoreConfig const&, std::span<unsigned int const, 18446744073709551615ul>, unsigned long, bool, bool)
+ --- tt::tt_metal::distributed::MeshDeviceImpl::ScopedDevices::ScopedDevices(std::vector<tt::tt_metal::distributed::MaybeRemote<int>, std::allocator<tt::tt_metal::distributed::MaybeRemote<int> > > const&, std::vector<tt::tt_metal::distributed::MaybeRemote<int>, std::allocator<tt::tt_metal::distributed::MaybeRemote<int> > > const&, unsigned long, unsigned long, unsigned long, unsigned long, tt::tt_
+ --- tt::tt_metal::distributed::MeshDeviceImpl::create_unit_meshes(ttsl::StrongType<int, tt::tt_metal::ContextIdTag>, std::vector<int, std::allocator<int> > const&, unsigned long, unsigned long, unsigned long, tt::tt_metal::DispatchCoreConfig const&, std::span<unsigned int const, 18446744073709551615ul>, unsigned long)
+ --- tt::tt_metal::distributed::MeshDeviceImpl::create_unit_mesh(ttsl::StrongType<int, tt::tt_metal::ContextIdTag>, int, unsigned long, unsigned long, unsigned long, tt::tt_metal::DispatchCoreConfig const&, std::span<unsigned int const, 18446744073709551615ul>, unsigned long)
+ --- tt::tt_metal::distributed::MeshDevice::create_unit_mesh(int, unsigned long, unsigned long, unsigned long, tt::tt_metal::DispatchCoreConfig const&, std::span<unsigned int const, 18446744073709551615ul>, unsigned long)
+ --- ttnn::device::open_mesh_device(int, unsigned long, unsigned long, unsigned long, std::optional<tt::tt_metal::DispatchCoreConfig> const&, unsigned long)
+ --- ~/tt-metal/ttnn/ttnn/_ttnn.so(+0x93ae9f) [0x76c7ff53ae9f]
+ --- ~/tt-metal/ttnn/ttnn/_ttnn.so(+0x3cea24) [0x76c7fefcea24]
+ --- python(_PyEval_EvalFrameDefault+0x11b30) [0x1624cb0]
+ --- python() [0x1613100]
+ --- python() [0x16125fe]
+ --- python() [0x1603876]
+ --- python(_PyEval_EvalFrameDefault+0x3887) [0x1616a07]
+ --- python() [0x16128ad]
+ --- python(_PyEval_EvalFrameDefault+0x53e0) [0x1618560]
+ --- python(PyEval_EvalCode+0xe2) [0x1684e62]
+ --- python() [0x16a4982]
+ --- python() [0x17aebff]
+ --- python(_PyRun_SimpleFileObject+0x118) [0x17af3ac]
+ --- python(_PyRun_AnyFileObject+0x42) [0x17af282]
+ --- python() [0x17af1c4]
+ --- python() [0x17af0d8]
+ --- python(Py_RunMain+0x2e5) [0x171f33b]
+ --- python() [0x17406fa]
+ --- python() [0x17404ed]
+ --- /lib/x86_64-linux-gnu/libc.so.6(+0x2a1ca) [0x76c82f42a1ca]
+ --- /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b) [0x76c82f42a28b]
+ --- python(_start+0x29) [0x1795ced]
+
+rc=1
+2026-12-15T17:13:12+09:00 accurate traced
+2026-12-15 17:13:25.909 | error    |           Metal | Timeout detected (metal_context.cpp:809)
+2026-12-15 17:13:25.910 | critical |          Always | TT_THROW: Device 0: Timeout (10000 ms) waiting for physical cores to finish: 13-6, 11-7, 3-6, 10-5, 13-8, 1-9, 13-5, 11-2, 2-9, 4-9, 12-5, 3-10, 4-10, 12-6, 4-5, 3-5, 5-9, 1-3, 10-6, 2-5, 11-6, 13-9, 12-3, 3-8, 1-10, 13-4, 2-10, 12-4, 1-4, 5-6, 13-3, 10-4, 3-7, 11-5, 7-3, 6-7, 2-3, 4-7, 7-4, 4-6, 6-6, 2-2, 13-2, 11-3, 4-8, 6-9, 12-2, 10-2, 5-8
+2026-12-15 17:13:25.911 | critical |          Always | TT_THROW: Device 0 init: failed to initialize FW! Try resetting the board. (assert.hpp:104)
+Traceback (most recent call last):
+  File "~/ports/cosmos3-edge-policy-p150/code/scripts/e2e_device.py", line 128, in <module>
+    main()
+  File "~/ports/cosmos3-edge-policy-p150/code/scripts/e2e_device.py", line 85, in main
+    with open_p150(trace_region_size=TRACE_REGION if a.mode == "traced" else 0) as dev:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "~/ports/cosmos3-edge-policy-p150/code/tt_cosmos3_policy/_vendor/tt_med_common/device.py", line 76, in open_p150
+    device = ttnn.open_device(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: TT_THROW @ ~/tt-metal/tt_metal/impl/device/firmware/risc_firmware_initializer.cpp:1598: tt::exception
+info:
+Device 0 init: failed to initialize FW! Try resetting the board.
+backtrace:
+ --- void tt::assert::detail::tt_throw_impl<fmt::v11::fstring<int const&>, int>(char const*, int, char const*, char const*, fmt::v11::fstring<int const&> const&, int const&)
+ --- tt::tt_metal::RiscFirmwareInitializer::initialize_and_launch_firmware(int)
+ --- tt::tt_metal::RiscFirmwareInitializer::run_launch_phase(std::set<int, std::less<int>, std::allocator<int> > const&)
+ --- tt::tt_metal::MetalContext::initialize(tt::tt_metal::DispatchCoreConfig const&, unsigned char, std::vector<unsigned int, std::allocator<unsigned int> > const&, unsigned long, bool)
+ --- tt::tt_metal::MetalContext::initialize_device_manager(std::vector<int, std::allocator<int> > const&, unsigned char, unsigned long, unsigned long, tt::tt_metal::DispatchCoreConfig const&, std::span<unsigned int const, 18446744073709551615ul>, unsigned long, bool, bool)
+ --- tt::tt_metal::distributed::MeshDeviceImpl::ScopedDevices::ScopedDevices(std::vector<tt::tt_metal::distributed::MaybeRemote<int>, std::allocator<tt::tt_metal::distributed::MaybeRemote<int> > > const&, std::vector<tt::tt_metal::distributed::MaybeRemote<int>, std::allocator<tt::tt_metal::distributed::MaybeRemote<int> > > const&, unsigned long, unsigned long, unsigned long, unsigned long, tt::tt_
+ --- tt::tt_metal::distributed::MeshDeviceImpl::create_unit_meshes(ttsl::StrongType<int, tt::tt_metal::ContextIdTag>, std::vector<int, std::allocator<int> > const&, unsigned long, unsigned long, unsigned long, tt::tt_metal::DispatchCoreConfig const&, std::span<unsigned int const, 18446744073709551615ul>, unsigned long)
+ --- tt::tt_metal::distributed::MeshDeviceImpl::create_unit_mesh(ttsl::StrongType<int, tt::tt_metal::ContextIdTag>, int, unsigned long, unsigned long, unsigned long, tt::tt_metal::DispatchCoreConfig const&, std::span<unsigned int const, 18446744073709551615ul>, unsigned long)
+ --- tt::tt_metal::distributed::MeshDevice::create_unit_mesh(int, unsigned long, unsigned long, unsigned long, tt::tt_metal::DispatchCoreConfig const&, std::span<unsigned int const, 18446744073709551615ul>, unsigned long)
+ --- ttnn::device::open_mesh_device(int, unsigned long, unsigned long, unsigned long, std::optional<tt::tt_metal::DispatchCoreConfig> const&, unsigned long)
+ --- ~/tt-metal/ttnn/ttnn/_ttnn.so(+0x93ae9f) [0x7faec413ae9f]
+ --- ~/tt-metal/ttnn/ttnn/_ttnn.so(+0x3cea24) [0x7faec3bcea24]
+ --- python(_PyEval_EvalFrameDefault+0x11b30) [0x1624cb0]
+ --- python() [0x1613100]
+ --- python() [0x16125fe]
+ --- python() [0x1603876]
+ --- python(_PyEval_EvalFrameDefault+0x3887) [0x1616a07]
+ --- python() [0x16128ad]
+ --- python(_PyEval_EvalFrameDefault+0x53e0) [0x1618560]
+ --- python(PyEval_EvalCode+0xe2) [0x1684e62]
+ --- python() [0x16a4982]
+ --- python() [0x17aebff]
+ --- python(_PyRun_SimpleFileObject+0x118) [0x17af3ac]
+ --- python(_PyRun_AnyFileObject+0x42) [0x17af282]
+ --- python() [0x17af1c4]
+ --- python() [0x17af0d8]
+ --- python(Py_RunMain+0x2e5) [0x171f33b]
+ --- python() [0x17406fa]
+ --- python() [0x17404ed]
+ --- /lib/x86_64-linux-gnu/libc.so.6(+0x2a1ca) [0x7faef402a1ca]
+ --- /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b) [0x7faef402a28b]
+ --- python(_start+0x29) [0x1795ced]
+
+rc=1
+2026-12-15T17:13:26+09:00 fast eager
+2026-12-15 17:13:37.411 | error    |           Metal | Timeout detected (metal_context.cpp:809)
+2026-12-15 17:13:37.412 | critical |          Always | TT_THROW: Device 0: Timeout (10000 ms) waiting for physical cores to finish: 13-6, 11-7, 3-6, 10-5, 13-8, 1-9, 13-5, 11-2, 2-9, 4-9, 12-5, 3-10, 4-10, 12-6, 4-5, 3-5, 5-9, 1-3, 10-6, 2-5, 11-6, 13-9, 12-3, 3-8, 1-10, 13-4, 2-10, 12-4, 1-4, 5-6, 13-3, 10-4, 3-7, 11-5, 7-3, 6-7, 2-3, 4-7, 7-4, 4-6, 6-6, 2-2, 13-2, 11-3, 4-8, 6-9, 12-2, 10-2, 5-8
+2026-12-15 17:13:37.414 | critical |          Always | TT_THROW: Device 0 init: failed to initialize FW! Try resetting the board. (assert.hpp:104)
+Traceback (most recent call last):
+  File "~/ports/cosmos3-edge-policy-p150/code/scripts/e2e_device.py", line 128, in <module>
+    main()
+  File "~/ports/cosmos3-edge-policy-p150/code/scripts/e2e_device.py", line 85, in main
+    with open_p150(trace_region_size=TRACE_REGION if a.mode == "traced" else 0) as dev:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "~/ports/cosmos3-edge-policy-p150/code/tt_cosmos3_policy/_vendor/tt_med_common/device.py", line 76, in open_p150
+    device = ttnn.open_device(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: TT_THROW @ ~/tt-metal/tt_metal/impl/device/firmware/risc_firmware_initializer.cpp:1598: tt::exception
+info:
+Device 0 init: failed to initialize FW! Try resetting the board.
+backtrace:
+ --- void tt::assert::detail::tt_throw_impl<fmt::v11::fstring<int const&>, int>(char const*, int, char const*, char const*, fmt::v11::fstring<int const&> const&, int const&)
+ --- tt::tt_metal::RiscFirmwareInitializer::initialize_and_launch_firmware(int)
+ --- tt::tt_metal::RiscFirmwareInitializer::run_launch_phase(std::set<int, std::less<int>, std::allocator<int> > const&)
+ --- tt::tt_metal::MetalContext::initialize(tt::tt_metal::DispatchCoreConfig const&, unsigned char, std::vector<unsigned int, std::allocator<unsigned int> > const&, unsigned long, bool)
+ --- tt::tt_metal::MetalContext::initialize_device_manager(std::vector<int, std::allocator<int> > const&, unsigned char, unsigned long, unsigned long, tt::tt_metal::DispatchCoreConfig const&, std::span<unsigned int const, 18446744073709551615ul>, unsigned long, bool, bool)
+ --- tt::tt_metal::distributed::MeshDeviceImpl::ScopedDevices::ScopedDevices(std::vector<tt::tt_metal::distributed::MaybeRemote<int>, std::allocator<tt::tt_metal::distributed::MaybeRemote<int> > > const&, std::vector<tt::tt_metal::distributed::MaybeRemote<int>, std::allocator<tt::tt_metal::distributed::MaybeRemote<int> > > const&, unsigned long, unsigned long, unsigned long, unsigned long, tt::tt_
+ --- tt::tt_metal::distributed::MeshDeviceImpl::create_unit_meshes(ttsl::StrongType<int, tt::tt_metal::ContextIdTag>, std::vector<int, std::allocator<int> > const&, unsigned long, unsigned long, unsigned long, tt::tt_metal::DispatchCoreConfig const&, std::span<unsigned int const, 18446744073709551615ul>, unsigned long)
+ --- tt::tt_metal::distributed::MeshDeviceImpl::create_unit_mesh(ttsl::StrongType<int, tt::tt_metal::ContextIdTag>, int, unsigned long, unsigned long, unsigned long, tt::tt_metal::DispatchCoreConfig const&, std::span<unsigned int const, 18446744073709551615ul>, unsigned long)
+ --- tt::tt_metal::distributed::MeshDevice::create_unit_mesh(int, unsigned long, unsigned long, unsigned long, tt::tt_metal::DispatchCoreConfig const&, std::span<unsigned int const, 18446744073709551615ul>, unsigned long)
+ --- ttnn::device::open_mesh_device(int, unsigned long, unsigned long, unsigned long, std::optional<tt::tt_metal::DispatchCoreConfig> const&, unsigned long)
+ --- ~/tt-metal/ttnn/ttnn/_ttnn.so(+0x93ae9f) [0x77b14193ae9f]
+ --- ~/tt-metal/ttnn/ttnn/_ttnn.so(+0x3cea24) [0x77b1413cea24]
+ --- python(_PyEval_EvalFrameDefault+0x11b30) [0x1624cb0]
+ --- python() [0x1613100]
+ --- python() [0x16125fe]
+ --- python() [0x1603876]
+ --- python(_PyEval_EvalFrameDefault+0x3887) [0x1616a07]
+ --- python() [0x16128ad]
+ --- python(_PyEval_EvalFrameDefault+0x53e0) [0x1618560]
+ --- python(PyEval_EvalCode+0xe2) [0x1684e62]
+ --- python() [0x16a4982]
+ --- python() [0x17aebff]
+ --- python(_PyRun_SimpleFileObject+0x118) [0x17af3ac]
+ --- python(_PyRun_AnyFileObject+0x42) [0x17af282]
+ --- python() [0x17af1c4]
+ --- python() [0x17af0d8]
+ --- python(Py_RunMain+0x2e5) [0x171f33b]
+ --- python() [0x17406fa]
+ --- python() [0x17404ed]
+ --- /lib/x86_64-linux-gnu/libc.so.6(+0x2a1ca) [0x77b17162a1ca]
+ --- /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b) [0x77b17162a28b]
+ --- python(_start+0x29) [0x1795ced]
+
+rc=1
+2026-12-15T17:13:37+09:00 fast traced
+2026-12-15 17:14:00.514 | error    |           Metal | Timeout detected (metal_context.cpp:809)
+2026-12-15 17:14:00.514 | critical |          Always | TT_THROW: Device 0: Timeout (10000 ms) waiting for physical cores to finish: 13-6, 11-7, 3-6, 10-5, 13-8, 1-9, 13-5, 11-2, 2-9, 4-9, 12-5, 3-10, 4-10, 12-6, 4-5, 3-5, 5-9, 1-3, 10-6, 2-5, 11-6, 13-9, 12-3, 3-8, 1-10, 13-4, 2-10, 12-4, 1-4, 5-6, 13-3, 10-4, 3-7, 11-5, 7-3, 6-7, 2-3, 4-7, 7-4, 4-6, 6-6, 2-2, 13-2, 11-3, 4-8, 6-9, 12-2, 10-2, 5-8
+2026-12-15 17:14:00.516 | critical |          Always | TT_THROW: Device 0 init: failed to initialize FW! Try resetting the board. (assert.hpp:104)
+Traceback (most recent call last):
+  File "~/ports/cosmos3-edge-policy-p150/code/scripts/e2e_device.py", line 128, in <module>
+    main()
+  File "~/ports/cosmos3-edge-policy-p150/code/scripts/e2e_device.py", line 85, in main
+    with open_p150(trace_region_size=TRACE_REGION if a.mode == "traced" else 0) as dev:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "~/ports/cosmos3-edge-policy-p150/code/tt_cosmos3_policy/_vendor/tt_med_common/device.py", line 76, in open_p150
+    device = ttnn.open_device(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: TT_THROW @ ~/tt-metal/tt_metal/impl/device/firmware/risc_firmware_initializer.cpp:1598: tt::exception
+info:
+Device 0 init: failed to initialize FW! Try resetting the board.
+backtrace:
+ --- void tt::assert::detail::tt_throw_impl<fmt::v11::fstring<int const&>, int>(char const*, int, char const*, char const*, fmt::v11::fstring<int const&> const&, int const&)
+ --- tt::tt_metal::RiscFirmwareInitializer::initialize_and_launch_firmware(int)
+ --- tt::tt_metal::RiscFirmwareInitializer::run_launch_phase(std::set<int, std::less<int>, std::allocator<int> > const&)
+ --- tt::tt_metal::MetalContext::initialize(tt::tt_metal::DispatchCoreConfig const&, unsigned char, std::vector<unsigned int, std::allocator<unsigned int> > const&, unsigned long, bool)
+ --- tt::tt_metal::MetalContext::initialize_device_manager(std::vector<int, std::allocator<int> > const&, unsigned char, unsigned long, unsigned long, tt::tt_metal::DispatchCoreConfig const&, std::span<unsigned int const, 18446744073709551615ul>, unsigned long, bool, bool)
+ --- tt::tt_metal::distributed::MeshDeviceImpl::ScopedDevices::ScopedDevices(std::vector<tt::tt_metal::distributed::MaybeRemote<int>, std::allocator<tt::tt_metal::distributed::MaybeRemote<int> > > const&, std::vector<tt::tt_metal::distributed::MaybeRemote<int>, std::allocator<tt::tt_metal::distributed::MaybeRemote<int> > > const&, unsigned long, unsigned long, unsigned long, unsigned long, tt::tt_
+ --- tt::tt_metal::distributed::MeshDeviceImpl::create_unit_meshes(ttsl::StrongType<int, tt::tt_metal::ContextIdTag>, std::vector<int, std::allocator<int> > const&, unsigned long, unsigned long, unsigned long, tt::tt_metal::DispatchCoreConfig const&, std::span<unsigned int const, 18446744073709551615ul>, unsigned long)
+ --- tt::tt_metal::distributed::MeshDeviceImpl::create_unit_mesh(ttsl::StrongType<int, tt::tt_metal::ContextIdTag>, int, unsigned long, unsigned long, unsigned long, tt::tt_metal::DispatchCoreConfig const&, std::span<unsigned int const, 18446744073709551615ul>, unsigned long)
+ --- tt::tt_metal::distributed::MeshDevice::create_unit_mesh(int, unsigned long, unsigned long, unsigned long, tt::tt_metal::DispatchCoreConfig const&, std::span<unsigned int const, 18446744073709551615ul>, unsigned long)
+ --- ttnn::device::open_mesh_device(int, unsigned long, unsigned long, unsigned long, std::optional<tt::tt_metal::DispatchCoreConfig> const&, unsigned long)
+ --- ~/tt-metal/ttnn/ttnn/_ttnn.so(+0x93ae9f) [0x77d339d3ae9f]
+ --- ~/tt-metal/ttnn/ttnn/_ttnn.so(+0x3cea24) [0x77d3397cea24]
+ --- python(_PyEval_EvalFrameDefault+0x11b30) [0x1624cb0]
+ --- python() [0x1613100]
+ --- python() [0x16125fe]
+ --- python() [0x1603876]
+ --- python(_PyEval_EvalFrameDefault+0x3887) [0x1616a07]
+ --- python() [0x16128ad]
+ --- python(_PyEval_EvalFrameDefault+0x53e0) [0x1618560]
+ --- python(PyEval_EvalCode+0xe2) [0x1684e62]
+ --- python() [0x16a4982]
+ --- python() [0x17aebff]
+ --- python(_PyRun_SimpleFileObject+0x118) [0x17af3ac]
+ --- python(_PyRun_AnyFileObject+0x42) [0x17af282]
+ --- python() [0x17af1c4]
+ --- python() [0x17af0d8]
+ --- python(Py_RunMain+0x2e5) [0x171f33b]
+ --- python() [0x17406fa]
+ --- python() [0x17404ed]
+ --- /lib/x86_64-linux-gnu/libc.so.6(+0x2a1ca) [0x77d369c2a1ca]
+ --- /lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b) [0x77d369c2a28b]
+ --- python(_start+0x29) [0x1795ced]
+
+rc=1
+2026-12-15T17:14:00+09:00 controls
+{"sample": "droid_000001_0088", "split": "gate", "control": "control_domain_7", "timing_ms": {"vae_encode": 1139.5, "prefill": 352.3, "host_in": 303.2, "gen_pass": 2400.0, "host_out": 169.4, "denoise_total": 2951.2}}
+{"sample": "droid_000002_0137", "split": "gate", "control": "control_domain_7", "timing_ms": {"vae_encode": 1128.4, "prefill": 144.1, "host_in": 249.7, "gen_pass": 2336.4, "host_out": 108.7, "denoise_total": 2707.7}}
+{"sample": "droid_000003_0079", "split": "gate", "control": "control_domain_7", "timing_ms": {"vae_encode": 1135.8, "prefill": 179.1, "host_in": 224.1, "gen_pass": 2338.7, "host_out": 42.2, "denoise_total": 2618.2}}
+{"sample": "droid_000007_0105", "split": "gate", "control": "control_domain_7", "timing_ms": {"vae_encode": 1173.3, "prefill": 187.1, "host_in": 238.8, "gen_pass": 2344.3, "host_out": 60.3, "denoise_total": 2654.8}}
+{"sample": "droid_000008_0054", "split": "gate", "control": "control_domain_7", "timing_ms": {"vae_encode": 1178.3, "prefill": 206.3, "host_in": 237.3, "gen_pass": 2336.8, "host_out": 46.3, "denoise_total": 2635.7}}
+{"sample": "droid_000009_0074", "split": "gate", "control": "control_domain_7", "timing_ms": {"vae_encode": 1158.4, "prefill": 194.6, "host_in": 207.9, "gen_pass": 2330.1, "host_out": 59.6, "denoise_total": 2609.1}}
+{"sample": "droid_000010_0049", "split": "gate", "control": "control_domain_7", "timing_ms": {"vae_encode": 1219.0, "prefill": 183.7, "host_in": 235.1, "gen_pass": 2332.9, "host_out": 57.9, "denoise_total": 2639.2}}
+{"sample": "droid_000011_0184", "split": "gate", "control": "control_domain_7", "timing_ms": {"vae_encode": 1165.9, "prefill": 187.5, "host_in": 214.2, "gen_pass": 2328.6, "host_out": 85.1, "denoise_total": 2648.4}}
+{"sample": "droid_000001_0088", "split": "gate", "control": "control_state_zero", "timing_ms": {"vae_encode": 1188.1, "prefill": 186.4, "host_in": 232.1, "gen_pass": 2338.4, "host_out": 145.4, "denoise_total": 2764.4}}
+{"sample": "droid_000002_0137", "split": "gate", "control": "control_state_zero", "timing_ms": {"vae_encode": 1186.4, "prefill": 183.0, "host_in": 225.1, "gen_pass": 2337.9, "host_out": 57.9, "denoise_total": 2633.7}}
+{"sample": "droid_000003_0079", "split": "gate", "control": "control_state_zero", "timing_ms": {"vae_encode": 1205.7, "prefill": 179.4, "host_in": 215.4, "gen_pass": 2337.1, "host_out": 92.7, "denoise_total": 2656.1}}
+{"sample": "droid_000007_0105", "split": "gate", "control": "control_state_zero", "timing_ms": {"vae_encode": 1188.4, "prefill": 176.9, "host_in": 218.4, "gen_pass": 2334.9, "host_out": 40.6, "denoise_total": 2608.2}}
+{"sample": "droid_000008_0054", "split": "gate", "control": "control_state_zero", "timing_ms": {"vae_encode": 1252.0, "prefill": 179.8, "host_in": 201.5, "gen_pass": 2330.1, "host_out": 74.1, "denoise_total": 2619.4}}
+{"sample": "droid_000009_0074", "split": "gate", "control": "control_state_zero", "timing_ms": {"vae_encode": 1200.0, "prefill": 194.8, "host_in": 227.1, "gen_pass": 2334.9, "host_out": 44.0, "denoise_total": 2618.1}}
+{"sample": "droid_000010_0049", "split": "gate", "control": "control_state_zero", "timing_ms": {"vae_encode": 1235.7, "prefill": 179.3, "host_in": 183.3, "gen_pass": 2326.4, "host_out": 47.4, "denoise_total": 2567.6}}
+{"sample": "droid_000011_0184", "split": "gate", "control": "control_state_zero", "timing_ms": {"vae_encode": 1265.1, "prefill": 113.6, "host_in": 199.3, "gen_pass": 2334.2, "host_out": 51.4, "denoise_total": 2596.4}}
+{"sample": "droid_000001_0088", "split": "gate", "control": "control_prompt_swap", "timing_ms": {"vae_encode": 1268.0, "prefill": 181.6, "host_in": 229.8, "gen_pass": 2334.6, "host_out": 67.0, "denoise_total": 2642.9}}
+{"sample": "droid_000002_0137", "split": "gate", "control": "control_prompt_swap", "timing_ms": {"vae_encode": 1173.5, "prefill": 192.9, "host_in": 202.3, "gen_pass": 2329.7, "host_out": 45.5, "denoise_total": 2588.5}}
+{"sample": "droid_000003_0079", "split": "gate", "control": "control_prompt_swap", "timing_ms": {"vae_encode": 1223.1, "prefill": 117.5, "host_in": 181.1, "gen_pass": 2329.4, "host_out": 57.3, "denoise_total": 2578.8}}
+{"sample": "droid_000007_0105", "split": "gate", "control": "control_prompt_swap", "timing_ms": {"vae_encode": 1213.4, "prefill": 188.5, "host_in": 224.0, "gen_pass": 2342.4, "host_out": 105.6, "denoise_total": 2683.4}}
+{"sample": "droid_000008_0054", "split": "gate", "control": "control_prompt_swap", "timing_ms": {"vae_encode": 1167.7, "prefill": 191.2, "host_in": 211.9, "gen_pass": 2331.1, "host_out": 47.5, "denoise_total": 2605.6}}
+{"sample": "droid_000009_0074", "split": "gate", "control": "control_prompt_swap", "timing_ms": {"vae_encode": 1251.3, "prefill": 116.3, "host_in": 211.3, "gen_pass": 2335.7, "host_out": 111.2, "denoise_total": 2670.6}}
+{"sample": "droid_000010_0049", "split": "gate", "control": "control_prompt_swap", "timing_ms": {"vae_encode": 1246.8, "prefill": 148.6, "host_in": 214.3, "gen_pass": 2327.5, "host_out": 54.6, "denoise_total": 2609.0}}
+{"sample": "droid_000011_0184", "split": "gate", "control": "control_prompt_swap", "timing_ms": {"vae_encode": 1179.6, "prefill": 196.9, "host_in": 235.5, "gen_pass": 2334.2, "host_out": 45.6, "denoise_total": 2629.1}}
+{"sample": "droid_000001_0088", "split": "gate", "control": "control_head_permuted", "timing_ms": {"vae_encode": 1195.7, "prefill": 186.2, "host_in": 239.5, "gen_pass": 2339.9, "host_out": 41.7, "denoise_total": 2633.9}}
+{"sample": "droid_000002_0137", "split": "gate", "control": "control_head_permuted", "timing_ms": {"vae_encode": 1177.8, "prefill": 189.5, "host_in": 232.0, "gen_pass": 2337.0, "host_out": 88.1, "denoise_total": 2669.7}}
+{"sample": "droid_000003_0079", "split": "gate", "control": "control_head_permuted", "timing_ms": {"vae_encode": 1245.4, "prefill": 145.0, "host_in": 243.6, "gen_pass": 2335.1, "host_out": 44.4, "denoise_total": 2635.5}}
+{"sample": "droid_000007_0105", "split": "gate", "control": "control_head_permuted", "timing_ms": {"vae_encode": 1163.7, "prefill": 183.8, "host_in": 222.0, "gen_pass": 2328.2, "host_out": 42.6, "denoise_total": 2609.9}}
+{"sample": "droid_000008_0054", "split": "gate", "control": "control_head_permuted", "timing_ms": {"vae_encode": 1244.5, "prefill": 114.1, "host_in": 208.6, "gen_pass": 2335.5, "host_out": 72.9, "denoise_total": 2643.4}}
+{"sample": "droid_000009_0074", "split": "gate", "control": "control_head_permuted", "timing_ms": {"vae_encode": 1202.0, "prefill": 190.2, "host_in": 244.6, "gen_pass": 2331.6, "host_out": 45.1, "denoise_total": 2632.9}}
+{"sample": "droid_000010_0049", "split": "gate", "control": "control_head_permuted", "timing_ms": {"vae_encode": 1210.1, "prefill": 192.2, "host_in": 210.8, "gen_pass": 2336.4, "host_out": 56.1, "denoise_total": 2615.2}}
+{"sample": "droid_000011_0184", "split": "gate", "control": "control_head_permuted", "timing_ms": {"vae_encode": 1184.5, "prefill": 189.7, "host_in": 241.7, "gen_pass": 2328.0, "host_out": 43.8, "denoise_total": 2624.7}}
+rc=0
+2026-12-15T17:17:02+09:00 DEVICERUNSDONE

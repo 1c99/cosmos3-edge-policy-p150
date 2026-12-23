@@ -1,0 +1,25 @@
+{
+ "prereg": "tt-med docs/GATES_V2_PREREG.md section 3 and docs/GATES_PREREG.md section 3: a check that is not a comparison with ref_fp32 is not a v2 gate",
+ "metrics": {
+  "trace_eager_actions_equal": {
+   "type": "out_of_envelope",
+   "reason": "compares the traced device chunk with the eager device chunk, not an output with ref_fp32; reported, not a v2 gate"
+  },
+  "control_domain_7": {
+   "type": "out_of_envelope",
+   "reason": "negative control: must FAIL the accurate S4 bounds; reported, not a v2 gate"
+  },
+  "control_state_zero": {
+   "type": "out_of_envelope",
+   "reason": "negative control: must FAIL the accurate S4 bounds; reported, not a v2 gate"
+  },
+  "control_prompt_swap": {
+   "type": "out_of_envelope",
+   "reason": "negative control: must FAIL the accurate S4 bounds; reported, not a v2 gate"
+  },
+  "control_head_permuted": {
+   "type": "out_of_envelope",
+   "reason": "negative control: must FAIL the accurate S4 bounds; reported, not a v2 gate"
+  }
+ }
+}

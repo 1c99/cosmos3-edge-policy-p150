@@ -1,0 +1,28 @@
+cosmos3-edge-policy-p150
+Copyright 2026 1c99
+
+The port and serving code in this repository is licensed under the Apache License, Version 2.0 (see LICENSE).
+It is unofficial and is not affiliated with or endorsed by Tenstorrent, NVIDIA, the DROID authors or Hugging Face.
+
+Research use only. Not a medical device. Not for diagnosis or treatment. Not for controlling a robot near people
+without the safeguards of a real robot stack.
+
+Model weights (not included in this repository)
+  nvidia/Cosmos3-Edge-Policy-DROID, commit acdc72b2dec7057255a43b9a9c35f8e1d5bd69ab
+  https://huggingface.co/nvidia/Cosmos3-Edge-Policy-DROID
+  OpenMDW License 1.1. Downloaded from that repository at run time and not redistributed here.
+
+Third-party code used or followed
+  tt-metal / TTNN v0.81.0-rc1 (18b718f8cc9c9f15ecec754e28489d1dc915dd81), Tenstorrent, Apache-2.0, unmodified.
+  NVIDIA cosmos-framework (github.com/NVIDIA/cosmos-framework), OpenMDW-1.1: the request transform, the towers and
+  the denoising loop are written from it; no file of it is included.
+  Hugging Face diffusers 0.43.0, Apache-2.0: followed by the towers, and a dependency (Wan2.2 VAE, UniPC scheduler,
+  the fp32 and bf16 CPU references).
+  tt-med-common (code/tt_cosmos3_policy/_vendor/tt_med_common), the shared code of the tt-med ports, Apache-2.0.
+
+Data
+  code/tt_cosmos3_policy/samples/ holds frame 58 of episode 16 of DROID 1.0.1 ("DROID: A Large-Scale In-The-Wild
+  Robot Manipulation Dataset", Khazatsky et al., 2024), from the LeRobot copy cadene/droid_1.0.1 (revision
+  56b622ac23335c2bb5909e1e3c72416033c65acf), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). The frames are
+  unchanged; the state is read from the episode's parquet file. media/ATTRIBUTION.md covers the rendered demo still.
+  The repository holds no patient data.

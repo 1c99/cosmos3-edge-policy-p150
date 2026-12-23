@@ -1,0 +1,42 @@
+diff --git a/code/scripts/make_refs.py b/code/scripts/make_refs.py
+index e817886..3a5ab43 100644
+--- a/code/scripts/make_refs.py
++++ b/code/scripts/make_refs.py
+@@ -125,11 +125,14 @@ def manifest(a) -> None:
+             d = torch.load(p, weights_only=False)
+             entries.append(rm.entry(a.out, p, role=role, sample=name, split=d["split"], tensor=d["actions"]))
+             host = d.get("host", host)
+-    doc = rm.build("cosmos3-edge-policy-p150", port_commit(), entries,
++    doc = rm.build("cosmos3-edge-policy-p150", a.port_commit or port_commit(), entries,
+                    host=json.loads(a.host.read_text()) if a.host else host)
+     doc["reference"] = {"model": f"{REPO_ID}@{REVISION}", "code": "diffusers 0.43.0 Cosmos3OmniTransformer + "
+                         "AutoencoderKLWan, port glue tt_cosmos3_policy.host (DROID contract)", "seed": SEED,
+-                        "compared_tensor": "actions [32, 8]"}
++                        "compared_tensor": "actions [32, 8]",
++                        "code_files": ["code/tt_cosmos3_policy/reference/model.py", "code/tt_cosmos3_policy/host/request.py",
++                                       "code/tt_cosmos3_policy/host/sampler.py", "code/tt_cosmos3_policy/host/samples.py",
++                                       "code/tt_cosmos3_policy/arch.py", "code/scripts/make_refs.py"]}
+     a.write.parent.mkdir(parents=True, exist_ok=True)
+     a.write.write_text(json.dumps(doc, indent=1) + "\n")
+     print(f"{len(entries)} entries -> {a.write}")
+@@ -147,6 +150,7 @@ def main() -> None:
+     ap.add_argument("--write", type=Path)
+     ap.add_argument("--host", type=Path, help="host_env JSON recorded by the reference run")
+     ap.add_argument("--allow-off-canonical", action="store_true")
++    ap.add_argument("--port-commit", help="the commit whose code made the references (default: HEAD)")
+     a = ap.parse_args()
+     os.environ.setdefault("HF_HUB_OFFLINE", "1")
+     if a.probe:
+diff --git a/code/tt_cosmos3_policy/host/samples.py b/code/tt_cosmos3_policy/host/samples.py
+index 111e372..d7e7d9e 100644
+--- a/code/tt_cosmos3_policy/host/samples.py
++++ b/code/tt_cosmos3_policy/host/samples.py
+@@ -21,7 +21,7 @@ def names(root: Path, split: str | None = None) -> list[str]:
+ def load(root: Path, name: str, prompt: str | None = None) -> tuple[Observation, dict]:
+     root = Path(root)
+     meta = json.loads((root / f"{name}.json").read_text())
+-    views = [np.asarray(Image.open(root / f"{name}_{c}.png").convert("RGB")) for c in CAMERAS]
++    views = [np.array(Image.open(root / f"{name}_{c}.png").convert("RGB")) for c in CAMERAS]
+     obs = Observation(image=compose_views(*views), joint_position=tuple(meta["joint_position"]),
+                       gripper_position=float(meta["gripper_position"]), prompt=prompt or meta["prompt"])
+     return obs, meta

@@ -1,0 +1,49 @@
+{
+ "profile": "accurate",
+ "seed": 123,
+ "eager": {
+  "vs_twin": {
+   "action_pcc": 0.9999278173057988,
+   "action_nrmse": 0.013377449141485148,
+   "joint_err_deg_max": 3.841189106188451,
+   "gripper_abs_err": 0.01226341724395752
+  },
+  "velocity_vision_pcc": 0.9999853692391794,
+  "velocity_action_nrmse": 0.0020192614119263577,
+  "policy_ms": [
+   2772.7,
+   2629.7
+  ],
+  "timing_ms": {
+   "prefill": 85.5,
+   "host_in": 168.0,
+   "gen_pass": 2313.4,
+   "host_out": 52.3,
+   "denoise_total": 2542.6
+  },
+  "repeat_equal": true
+ },
+ "traced": {
+  "vs_twin": {
+   "action_pcc": 0.9999278173057988,
+   "action_nrmse": 0.013377449141485148,
+   "joint_err_deg_max": 3.841189106188451,
+   "gripper_abs_err": 0.01226341724395752
+  },
+  "velocity_vision_pcc": 0.9999853692391794,
+  "velocity_action_nrmse": 0.0020192614119263577,
+  "policy_ms": [
+   2589.4,
+   2582.2
+  ],
+  "timing_ms": {
+   "prefill": 62.8,
+   "host_in": 126.8,
+   "gen_pass": 2309.2,
+   "host_out": 52.0,
+   "denoise_total": 2516.0
+  },
+  "repeat_equal": true
+ },
+ "trace_equals_eager": true
+}

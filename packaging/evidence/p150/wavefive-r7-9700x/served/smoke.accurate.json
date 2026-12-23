@@ -1,0 +1,22 @@
+{
+ "url": "http://127.0.0.1:20517",
+ "predict_ms": 3674.0,
+ "joint_err_deg_max": 7.705408802787766,
+ "gripper_abs_err": 0.00780473986511232,
+ "timing_ms": {
+  "request": 9.65,
+  "lock_wait": 0.0,
+  "model_call": 3661.97,
+  "model_call.request_ms": 206.52,
+  "model_call.vae_encode_ms": 944.27,
+  "model_call.policy_ms": 2511.15,
+  "model_call.total_ms": 3661.94,
+  "model_call.prefill_ms": 71.27,
+  "model_call.host_in_ms": 65.33,
+  "model_call.gen_pass_ms": 2315.4,
+  "model_call.host_out_ms": 34.66,
+  "model_call.denoise_total_ms": 2438.38,
+  "total": 3671.62
+ },
+ "fails": []
+}

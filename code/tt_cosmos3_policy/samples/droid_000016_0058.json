@@ -1,0 +1,17 @@
+{
+ "episode": 16,
+ "frame": 58,
+ "split": "heldout",
+ "prompt": "Put the marker in the pot",
+ "joint_position": [
+  -0.2773566246032715,
+  0.4707685708999634,
+  -0.08029360324144363,
+  -2.322784900665283,
+  0.3622485101222992,
+  2.7857825756073,
+  -0.25863534212112427
+ ],
+ "gripper_position": 0.0,
+ "source": "cadene/droid_1.0.1@56b622ac23335c2bb5909e1e3c72416033c65acf"
+}

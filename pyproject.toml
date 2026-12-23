@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tt-cosmos3-policy"
+version = "0.1.0"
+description = "Cosmos3-Edge-Policy-DROID (NVIDIA, a world action model for the DROID robot) on a Tenstorrent Blackhole p150, with an fp32 CPU reference"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = ["torch>=2.4", "transformers>=5.12,<6", "diffusers>=0.38", "numpy>=1.24.4,<2", "safetensors",
+                "huggingface_hub", "pillow"]
+
+[project.optional-dependencies]
+server = ["fastapi", "uvicorn", "pydantic>=2"]
+test = ["pytest", "httpx"]
+data = ["pandas", "pyarrow", "av"]
+
+[tool.setuptools.packages.find]
+where = ["code"]
+include = ["tt_cosmos3_policy*"]
+
+[tool.setuptools.package-data]
+tt_cosmos3_policy = ["samples/*", "_vendor/*.json", "_vendor/tt_med_common/kernels/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["code/tt_cosmos3_policy/tests"]
+markers = ["device: needs ttnn and a Tenstorrent device"]
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["packaging/evidence", "code/tt_cosmos3_policy/_vendor"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+ignore = ["E731", "E741"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/*.py" = ["E402"]
+"code/scripts/*.py" = ["E402"]
+"examples/*.py" = ["E402"]
+"**/__init__.py" = ["F401", "E402"]

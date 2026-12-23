@@ -1,0 +1,76 @@
+{
+ "port": "cosmos3-edge-policy-p150",
+ "platform": "wavefive-r7-9700x (platform.json)",
+ "date": "2026-12-15",
+ "device_code_commit_v2_run": "62b1e132f27fe90a26c617fed515351d6da3a847",
+ "current_code_equal_to_v2_run": "bit for bit on the gate split, eager and traced, both profiles (32 of 32): device_runs/*.shared_tokens_*_vs_v2_eager.json",
+ "device_runs": {
+  "accurate.log_controls_gate.json": {
+   "profile": "accurate",
+   "mode": "eager",
+   "n": 32,
+   "equal_to_eager": null
+  },
+  "accurate.log_eager_gate_heldout.json": {
+   "profile": "accurate",
+   "mode": "eager",
+   "n": 16,
+   "equal_to_eager": null
+  },
+  "accurate.log_traced_gate.json": {
+   "profile": "accurate",
+   "mode": "traced",
+   "n": 8,
+   "equal_to_eager": 8
+  },
+  "accurate.shared_tokens_eager_vs_v2_eager.json": {
+   "profile": "accurate",
+   "mode": "eager",
+   "n": 8,
+   "equal_to_eager": 8
+  },
+  "accurate.shared_tokens_traced_vs_v2_eager.json": {
+   "profile": "accurate",
+   "mode": "traced",
+   "n": 8,
+   "equal_to_eager": 8
+  },
+  "fast.log_eager_gate_heldout.json": {
+   "profile": "fast",
+   "mode": "eager",
+   "n": 16,
+   "equal_to_eager": null
+  },
+  "fast.log_traced_gate.json": {
+   "profile": "fast",
+   "mode": "traced",
+   "n": 8,
+   "equal_to_eager": 8
+  },
+  "fast.shared_tokens_eager_vs_v2_eager.json": {
+   "profile": "fast",
+   "mode": "eager",
+   "n": 8,
+   "equal_to_eager": 8
+  },
+  "fast.shared_tokens_traced_vs_v2_eager.json": {
+   "profile": "fast",
+   "mode": "traced",
+   "n": 8,
+   "equal_to_eager": 8
+  }
+ },
+ "speed_python_call_ms": {
+  "accurate": {
+   "p50": 3539.7,
+   "p90": 3575.0,
+   "n": 10
+  },
+  "fast": {
+   "p50": 2850.1,
+   "p90": 2878.9,
+   "n": 10
+  }
+ },
+ "v2_gates": "pending: gates_v2.json is written by code/scripts/finalize_v2.sh once the 16 bf16 CPU references exist"
+}

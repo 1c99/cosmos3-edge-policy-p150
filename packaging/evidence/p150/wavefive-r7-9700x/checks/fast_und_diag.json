@@ -1,0 +1,9 @@
+{
+ "sample": "droid_000001_0088",
+ "note": "diagnostic run after the v2 device run; the gated fast profile is unchanged",
+ "fast": {"und_kv_l0_pcc": 0.9999947052942165, "und_kv_l13_pcc": 0.9994196559963986, "und_kv_l27_pcc": 0.9984313478024807},
+ "fast+hifi4_matmul": {"und_kv_l0_pcc": 0.9999952865292908, "und_kv_l13_pcc": 0.9994227748653927, "und_kv_l27_pcc": 0.9984531789713872},
+ "fast+fp32_rope": {"und_kv_l0_pcc": 0.9999955651661963, "und_kv_l13_pcc": 0.9994192329993701, "und_kv_l27_pcc": 0.9984550751378838},
+ "fast+exact_exp_hifi4_sdpa": {"und_kv_l0_pcc": 0.9999947052942165, "und_kv_l13_pcc": 0.9998832416132752, "und_kv_l27_pcc": 0.9996303205185524},
+ "fast+all_accurate_knobs": {"und_kv_l0_pcc": 0.9999962010588871, "und_kv_l13_pcc": 0.9999585962097876, "und_kv_l27_pcc": 0.9998655232867881}
+}

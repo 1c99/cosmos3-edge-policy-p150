@@ -1,0 +1,288 @@
+{
+ "version": 1,
+ "note": "v2 bounds of docs/GATES_PREREG.md (K = 1.5 times the bf16 CPU reference's distance to the fp32 CPU reference, plus the type floor), written in metric units and the same for every profile; value_at_freeze is the default profile's (accurate) worst case on the split, by_profile every profile's. A row the default profile failed sits under known_failures with its unchanged threshold, and its v2 verdict stays FAIL; known_failures also lists the failing rows of the other profiles. not_frozen lists the rows without a bound (NO-DATA, INCONCLUSIVE). Written by code/scripts/write_gates_files.py; never loosened.",
+ "default_profile": "accurate",
+ "gates": {
+  "gate.latent_pcc": {
+   "threshold": 0.9999077628073502,
+   "direction": "min",
+   "metric": "latent_pcc",
+   "type": "similarity",
+   "e_ref": 5.4824795099883694e-05,
+   "frozen_at": "2026-12-17",
+   "value_at_freeze": 0.9999999999986132,
+   "by_profile": {
+    "accurate": 0.9999999999986132,
+    "fast": 0.9999999999986132
+   },
+   "source": "packaging/evidence/p150/wavefive-r7-9700x/gates_v2.json"
+  },
+  "gate.latent_nrmse": {
+   "threshold": 0.017752305180989116,
+   "direction": "max",
+   "metric": "latent_nrmse",
+   "type": "relative_error",
+   "e_ref": 0.010501536787326075,
+   "frozen_at": "2026-12-17",
+   "value_at_freeze": 1.6705544744824665e-06,
+   "by_profile": {
+    "accurate": 1.6705544744824665e-06,
+    "fast": 1.6705544744824665e-06
+   },
+   "source": "packaging/evidence/p150/wavefive-r7-9700x/gates_v2.json"
+  },
+  "gate.und_kv_l0_pcc": {
+   "threshold": 0.9999571715499747,
+   "direction": "min",
+   "metric": "und_kv_l0_pcc",
+   "type": "similarity",
+   "e_ref": 2.188563335026039e-05,
+   "frozen_at": "2026-12-17",
+   "value_at_freeze": 0.9999961771677212,
+   "by_profile": {
+    "accurate": 0.9999961771677212,
+    "fast": 0.999994665518033
+   },
+   "source": "packaging/evidence/p150/wavefive-r7-9700x/gates_v2.json"
+  },
+  "gate.und_kv_l13_pcc": {
+   "threshold": 0.9998925799515728,
+   "direction": "min",
+   "metric": "und_kv_l13_pcc",
+   "type": "similarity",
+   "e_ref": 6.494669895151794e-05,
+   "frozen_at": "2026-12-17",
+   "value_at_freeze": 0.9999576527923207,
+   "by_profile": {
+    "accurate": 0.9999576527923207,
+    "fast": 0.999402696260489
+   },
+   "source": "packaging/evidence/p150/wavefive-r7-9700x/gates_v2.json"
+  },
+  "gate.und_kv_l27_pcc": {
+   "threshold": 0.9996413800902579,
+   "direction": "min",
+   "metric": "und_kv_l27_pcc",
+   "type": "similarity",
+   "e_ref": 0.00023241327316136928,
+   "frozen_at": "2026-12-17",
+   "value_at_freeze": 0.9998550564095069,
+   "by_profile": {
+    "accurate": 0.9998550564095069,
+    "fast": 0.9982745002141835
+   },
+   "source": "packaging/evidence/p150/wavefive-r7-9700x/gates_v2.json"
+  },
+  "gate.velocity_video_pcc": {
+   "threshold": 0.9994985021244722,
+   "direction": "min",
+   "metric": "velocity_video_pcc",
+   "type": "similarity",
+   "e_ref": 0.0003276652503518829,
+   "frozen_at": "2026-12-17",
+   "value_at_freeze": 0.9999851156380677,
+   "by_profile": {
+    "accurate": 0.9999851156380677,
+    "fast": 0.9995562074696431
+   },
+   "source": "packaging/evidence/p150/wavefive-r7-9700x/gates_v2.json"
+  },
+  "gate.velocity_action_pcc": {
+   "threshold": 0.9999496824854318,
+   "direction": "min",
+   "metric": "velocity_action_pcc",
+   "type": "similarity",
+   "e_ref": 2.687834304548886e-05,
+   "frozen_at": "2026-12-17",
+   "value_at_freeze": 0.9999976871029336,
+   "by_profile": {
+    "accurate": 0.9999976871029336,
+    "fast": 0.9999526941915633
+   },
+   "source": "packaging/evidence/p150/wavefive-r7-9700x/gates_v2.json"
+  },
+  "gate.velocity_video_nrmse": {
+   "threshold": 0.040411398069237145,
+   "direction": "max",
+   "metric": "velocity_video_nrmse",
+   "type": "relative_error",
+   "e_ref": 0.025607598712824763,
+   "frozen_at": "2026-12-17",
+   "value_at_freeze": 0.005622558443784922,
+   "by_profile": {
+    "accurate": 0.005622558443784922,
+    "fast": 0.02985939472805556
+   },
+   "source": "packaging/evidence/p150/wavefive-r7-9700x/gates_v2.json"
+  },
+  "gate.velocity_action_nrmse": {
+   "threshold": 0.013036193215820745,
+   "direction": "max",
+   "metric": "velocity_action_nrmse",
+   "type": "relative_error",
+   "e_ref": 0.0073574621438804964,
+   "frozen_at": "2026-12-17",
+   "value_at_freeze": 0.002217365688196678,
+   "by_profile": {
+    "accurate": 0.002217365688196678,
+    "fast": 0.01053582651060851
+   },
+   "source": "packaging/evidence/p150/wavefive-r7-9700x/gates_v2.json"
+  },
+  "heldout.latent_pcc": {
+   "threshold": 0.9999240930127716,
+   "direction": "min",
+   "metric": "latent_pcc",
+   "type": "similarity",
+   "e_ref": 4.393799148560973e-05,
+   "frozen_at": "2026-12-17",
+   "value_at_freeze": 0.9999999999986863,
+   "by_profile": {
+    "accurate": 0.9999999999986863,
+    "fast": 0.9999999999986863
+   },
+   "source": "packaging/evidence/p150/wavefive-r7-9700x/gates_v2.json"
+  },
+  "heldout.latent_nrmse": {
+   "threshold": 0.016177546340608244,
+   "direction": "max",
+   "metric": "latent_nrmse",
+   "type": "relative_error",
+   "e_ref": 0.009451697560405497,
+   "frozen_at": "2026-12-17",
+   "value_at_freeze": 1.6250418046008535e-06,
+   "by_profile": {
+    "accurate": 1.6250418046008535e-06,
+    "fast": 1.6250418046008535e-06
+   },
+   "source": "packaging/evidence/p150/wavefive-r7-9700x/gates_v2.json"
+  },
+  "heldout.und_kv_l0_pcc": {
+   "threshold": 0.9999581202571483,
+   "direction": "min",
+   "metric": "und_kv_l0_pcc",
+   "type": "similarity",
+   "e_ref": 2.1253161901158002e-05,
+   "frozen_at": "2026-12-17",
+   "value_at_freeze": 0.9999961872441998,
+   "by_profile": {
+    "accurate": 0.9999961872441998,
+    "fast": 0.9999946602896586
+   },
+   "source": "packaging/evidence/p150/wavefive-r7-9700x/gates_v2.json"
+  },
+  "heldout.und_kv_l13_pcc": {
+   "threshold": 0.9998885991359774,
+   "direction": "min",
+   "metric": "und_kv_l13_pcc",
+   "type": "similarity",
+   "e_ref": 6.760057601506997e-05,
+   "frozen_at": "2026-12-17",
+   "value_at_freeze": 0.9999559279805872,
+   "by_profile": {
+    "accurate": 0.9999559279805872,
+    "fast": 0.9993665727115231
+   },
+   "source": "packaging/evidence/p150/wavefive-r7-9700x/gates_v2.json"
+  },
+  "heldout.und_kv_l27_pcc": {
+   "threshold": 0.9996104118894322,
+   "direction": "min",
+   "metric": "und_kv_l27_pcc",
+   "type": "similarity",
+   "e_ref": 0.00025305874037850895,
+   "frozen_at": "2026-12-17",
+   "value_at_freeze": 0.9998461581233874,
+   "by_profile": {
+    "accurate": 0.9998461581233874,
+    "fast": 0.9981416123694637
+   },
+   "source": "packaging/evidence/p150/wavefive-r7-9700x/gates_v2.json"
+  },
+  "heldout.velocity_video_pcc": {
+   "threshold": 0.9994979101641065,
+   "direction": "min",
+   "metric": "velocity_video_pcc",
+   "type": "similarity",
+   "e_ref": 0.00032805989059569995,
+   "frozen_at": "2026-12-17",
+   "value_at_freeze": 0.9999799168840423,
+   "by_profile": {
+    "accurate": 0.9999799168840423,
+    "fast": 0.9996497816152905
+   },
+   "source": "packaging/evidence/p150/wavefive-r7-9700x/gates_v2.json"
+  },
+  "heldout.velocity_action_pcc": {
+   "threshold": 0.9997311969704461,
+   "direction": "min",
+   "metric": "velocity_action_pcc",
+   "type": "similarity",
+   "e_ref": 0.000172535353035963,
+   "frozen_at": "2026-12-17",
+   "value_at_freeze": 0.9999937881910295,
+   "by_profile": {
+    "accurate": 0.9999937881910295,
+    "fast": 0.9999037754384115
+   },
+   "source": "packaging/evidence/p150/wavefive-r7-9700x/gates_v2.json"
+  },
+  "heldout.velocity_video_nrmse": {
+   "threshold": 0.04051831951835862,
+   "direction": "max",
+   "metric": "velocity_video_nrmse",
+   "type": "relative_error",
+   "e_ref": 0.025678879678905746,
+   "frozen_at": "2026-12-17",
+   "value_at_freeze": 0.006480780397695955,
+   "by_profile": {
+    "accurate": 0.006480780397695955,
+    "fast": 0.026908780976537976
+   },
+   "source": "packaging/evidence/p150/wavefive-r7-9700x/gates_v2.json"
+  },
+  "heldout.velocity_action_nrmse": {
+   "threshold": 0.031052778556190652,
+   "direction": "max",
+   "metric": "velocity_action_nrmse",
+   "type": "relative_error",
+   "e_ref": 0.019368519037460435,
+   "frozen_at": "2026-12-17",
+   "value_at_freeze": 0.0035345015605620996,
+   "by_profile": {
+    "accurate": 0.0035345015605620996,
+    "fast": 0.014033501608919308
+   },
+   "source": "packaging/evidence/p150/wavefive-r7-9700x/gates_v2.json"
+  }
+ },
+ "known_failures": {
+  "fast": {
+   "gate.und_kv_l13_pcc": {
+    "value": 0.999402696260489,
+    "threshold": 0.9998925799515728,
+    "direction": "min",
+    "verdict": "FAIL"
+   },
+   "gate.und_kv_l27_pcc": {
+    "value": 0.9982745002141835,
+    "threshold": 0.9996413800902579,
+    "direction": "min",
+    "verdict": "FAIL"
+   },
+   "heldout.und_kv_l13_pcc": {
+    "value": 0.9993665727115231,
+    "threshold": 0.9998885991359774,
+    "direction": "min",
+    "verdict": "FAIL"
+   },
+   "heldout.und_kv_l27_pcc": {
+    "value": 0.9981416123694637,
+    "threshold": 0.9996104118894322,
+    "direction": "min",
+    "verdict": "FAIL"
+   }
+  }
+ },
+ "not_frozen": {}
+}

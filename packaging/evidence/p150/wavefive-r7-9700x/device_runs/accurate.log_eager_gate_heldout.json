@@ -1,0 +1,217 @@
+{
+ "profile": "accurate",
+ "mode": "eager",
+ "seed": 0,
+ "layers": 28,
+ "runs": [
+  {
+   "sample": "droid_000001_0088",
+   "split": "gate",
+   "control": null,
+   "timing_ms": {
+    "vae_encode": 1264.0,
+    "prefill": 395.5,
+    "host_in": 253.7,
+    "gen_pass": 2403.0,
+    "host_out": 43.5,
+    "denoise_total": 2714.9
+   }
+  },
+  {
+   "sample": "droid_000002_0137",
+   "split": "gate",
+   "control": null,
+   "timing_ms": {
+    "vae_encode": 1224.0,
+    "prefill": 192.5,
+    "host_in": 221.0,
+    "gen_pass": 2331.3,
+    "host_out": 50.4,
+    "denoise_total": 2615.2
+   }
+  },
+  {
+   "sample": "droid_000003_0079",
+   "split": "gate",
+   "control": null,
+   "timing_ms": {
+    "vae_encode": 1256.9,
+    "prefill": 135.8,
+    "host_in": 197.5,
+    "gen_pass": 2322.7,
+    "host_out": 43.5,
+    "denoise_total": 2574.5
+   }
+  },
+  {
+   "sample": "droid_000007_0105",
+   "split": "gate",
+   "control": null,
+   "timing_ms": {
+    "vae_encode": 1291.5,
+    "prefill": 121.9,
+    "host_in": 212.5,
+    "gen_pass": 2332.6,
+    "host_out": 54.7,
+    "denoise_total": 2611.1
+   }
+  },
+  {
+   "sample": "droid_000008_0054",
+   "split": "gate",
+   "control": null,
+   "timing_ms": {
+    "vae_encode": 1278.2,
+    "prefill": 128.2,
+    "host_in": 198.9,
+    "gen_pass": 2328.6,
+    "host_out": 64.3,
+    "denoise_total": 2603.4
+   }
+  },
+  {
+   "sample": "droid_000009_0074",
+   "split": "gate",
+   "control": null,
+   "timing_ms": {
+    "vae_encode": 1285.8,
+    "prefill": 118.4,
+    "host_in": 202.3,
+    "gen_pass": 2345.5,
+    "host_out": 60.9,
+    "denoise_total": 2619.7
+   }
+  },
+  {
+   "sample": "droid_000010_0049",
+   "split": "gate",
+   "control": null,
+   "timing_ms": {
+    "vae_encode": 1222.4,
+    "prefill": 165.3,
+    "host_in": 230.9,
+    "gen_pass": 2334.6,
+    "host_out": 101.5,
+    "denoise_total": 2679.0
+   }
+  },
+  {
+   "sample": "droid_000011_0184",
+   "split": "gate",
+   "control": null,
+   "timing_ms": {
+    "vae_encode": 1275.3,
+    "prefill": 125.3,
+    "host_in": 210.1,
+    "gen_pass": 2331.6,
+    "host_out": 45.0,
+    "denoise_total": 2599.3
+   }
+  },
+  {
+   "sample": "droid_000012_0037",
+   "split": "heldout",
+   "control": null,
+   "timing_ms": {
+    "vae_encode": 1277.5,
+    "prefill": 177.0,
+    "host_in": 235.7,
+    "gen_pass": 2327.2,
+    "host_out": 45.1,
+    "denoise_total": 2630.0
+   }
+  },
+  {
+   "sample": "droid_000013_0143",
+   "split": "heldout",
+   "control": null,
+   "timing_ms": {
+    "vae_encode": 1233.1,
+    "prefill": 179.3,
+    "host_in": 232.5,
+    "gen_pass": 2344.5,
+    "host_out": 53.1,
+    "denoise_total": 2642.7
+   }
+  },
+  {
+   "sample": "droid_000014_0072",
+   "split": "heldout",
+   "control": null,
+   "timing_ms": {
+    "vae_encode": 1258.4,
+    "prefill": 114.7,
+    "host_in": 227.7,
+    "gen_pass": 2334.3,
+    "host_out": 69.7,
+    "denoise_total": 2640.8
+   }
+  },
+  {
+   "sample": "droid_000015_0043",
+   "split": "heldout",
+   "control": null,
+   "timing_ms": {
+    "vae_encode": 1267.7,
+    "prefill": 174.5,
+    "host_in": 225.7,
+    "gen_pass": 2339.1,
+    "host_out": 57.7,
+    "denoise_total": 2635.1
+   }
+  },
+  {
+   "sample": "droid_000016_0058",
+   "split": "heldout",
+   "control": null,
+   "timing_ms": {
+    "vae_encode": 1151.3,
+    "prefill": 185.7,
+    "host_in": 201.9,
+    "gen_pass": 2339.7,
+    "host_out": 74.1,
+    "denoise_total": 2629.7
+   }
+  },
+  {
+   "sample": "droid_000017_0052",
+   "split": "heldout",
+   "control": null,
+   "timing_ms": {
+    "vae_encode": 1225.5,
+    "prefill": 180.1,
+    "host_in": 236.8,
+    "gen_pass": 2332.1,
+    "host_out": 46.6,
+    "denoise_total": 2626.7
+   }
+  },
+  {
+   "sample": "droid_000018_0050",
+   "split": "heldout",
+   "control": null,
+   "timing_ms": {
+    "vae_encode": 1231.7,
+    "prefill": 181.4,
+    "host_in": 228.5,
+    "gen_pass": 2336.7,
+    "host_out": 68.2,
+    "denoise_total": 2647.3
+   }
+  },
+  {
+   "sample": "droid_000019_0045",
+   "split": "heldout",
+   "control": null,
+   "timing_ms": {
+    "vae_encode": 1210.8,
+    "prefill": 154.9,
+    "host_in": 209.1,
+    "gen_pass": 2328.9,
+    "host_out": 52.7,
+    "denoise_total": 2605.4
+   }
+  }
+ ],
+ "load_s": 6.747253644003649
+}
