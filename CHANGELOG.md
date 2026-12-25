@@ -5,6 +5,7 @@ All notable changes to this port are listed here, per [Keep a Changelog](https:/
 ## [Unreleased]
 
 - The `test` extra installs the server packages its host tests import, so CI runs them.
+- Docs wording only: the machine the numbers were measured on is now called "the test PC". No code, number or link changed.
 
 ## [0.1.0] - 2026-12-23
 
@@ -12,7 +13,7 @@ First public release. The device results are of 2026-12-15, scored on 2026-12-17
 
 - Cosmos3-Edge-Policy-DROID on one p150: both towers in TTNN (und prefill, 8 gen passes per chunk), eager and traced,
   profiles `accurate` and `fast`; host request transform, one-frame VAE encode, UniPC loop.
-- fp32 and bf16 CPU references with diffusers 0.43.0 on the WAVEFIVE PC; pre-registered v2 gates on 16 DROID
+- fp32 and bf16 CPU references with diffusers 0.43.0 on the test PC; pre-registered v2 gates on 16 DROID
   observations; four negative controls; trace equals eager.
 - FastAPI server (`/predict`, `/rollout`), Python API, smoke test, demo still.
 - Gate files: one key per row (`<split>.<metric>`) with `by_profile`; a failing row of the default profile sits under

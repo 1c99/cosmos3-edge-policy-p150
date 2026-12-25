@@ -130,7 +130,7 @@ card:
     server state and the inputs. Errors: 400 for undecodable images, 413 for oversize images, 422 for a missing or
     malformed field, 503 while the model loads, 500 for a non-finite chunk.
   performance: |
-    Platform: WAVEFIVE test PC: AMD Ryzen 7 9700X, ASRock B850M, 64 GB DDR5, Tenstorrent p150a (PCIe Gen5 x16),
+    Platform: test PC: AMD Ryzen 7 9700X, ASRock B850M, 64 GB DDR5, Tenstorrent p150a (PCIe Gen5 x16),
     Ubuntu 24.04.5, tt-metal 18b718f8.
 
     The two profiles differ only on the device: `accurate` runs every matmul and the attention at HiFi4 with fp32
