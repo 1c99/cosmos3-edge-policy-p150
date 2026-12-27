@@ -1,0 +1,43 @@
+{
+ "role": "fp32",
+ "anchor": "7b30d6e1c325e248b1fecdf8fc85cb7e3bbeead3",
+ "sample_manifest_sha256": "8df0121f35ad445c6d88e8f71fcac49392871d6edc44e95843032af9aeb18c68",
+ "freeze_commit": "05ac683c0da4477d26a5d386b49490fdf0543e0d",
+ "tool_head": "7b30d6e1c325e248b1fecdf8fc85cb7e3bbeead3",
+ "tool_code_tree": "2f4b8edc1dce4bfad1367a22e8e9ab46648a906f",
+ "python": {
+  "executable": "~/data/cosmos3-edge-policy-p150/refenv/bin/python",
+  "version": "3.12.12",
+  "venv": ""
+ },
+ "cmd": [
+  "~/diag/cosmos3-fast/code/scripts/make_refs.py",
+  "--samples",
+  "~/data/cosmos3-edge-policy-p150/fresh-2026-12-26/samples",
+  "--out",
+  "~/data/cosmos3-edge-policy-p150/fresh-2026-12-26/refs",
+  "--role",
+  "fp32"
+ ],
+ "started": "2026-12-26T22:08:18.559+09:00",
+ "rc": 0,
+ "finished": "2026-12-26T22:56:37.558+09:00",
+ "outputs": {
+  "droid_000020_0091.pt": "990e7a01e640c215093449b18964232da8e2ea359187ba51b807ef517a9ddd6e",
+  "droid_000021_0078.pt": "29e087d88d333195da814ffdddc4e2de32fa5bc58eae222c9b2a5475ba53d965",
+  "droid_000022_0278.pt": "ebaa8dce4ee9c63630453a6c677bf29bf438cdbb6759772b8e8b23cf8895dfc4",
+  "droid_000023_0056.pt": "9515f311fa700c8916dd86ce418598499ba8da1461c3c316b99220afd90b4786",
+  "droid_000025_0074.pt": "dfd1be8266b996c41bec305222173c491a0b554a79eb15270027d014ca36e282",
+  "droid_000026_0091.pt": "2ee939fc6167b4dbd4eef845b4a723d76d3a2d7e6cdcb423db7bebcbe150502b",
+  "droid_000027_0098.pt": "95913eb5633191300b5214f02e72ed46743c02299846899d36674517c3c37b94",
+  "droid_000028_0069.pt": "03e99c882e82608b0d37d802540d54eacefb497a504bcf078690e1f0fba13e3f",
+  "droid_000030_0033.pt": "363d88982d9d3f5cc46e61748fc1e64b07fa83d409c92684ae7255d8424430e8",
+  "droid_000031_0237.pt": "794964990d351c5697b988d9185eb122262b32635519ae491dd6dd5f4be01e89",
+  "droid_000032_0037.pt": "b4e14b4d3cbb4d97682932bb06b317771f8de727a70cdb73b57b7e3dcbdd278a",
+  "droid_000035_0154.pt": "a73427d66f0202848bf94a3dc4a8f2b110c141b8d8c4bc878da54bef9f2de836",
+  "droid_000036_0034.pt": "7edc3fdc1cc1acc2a1be6fcbf70d4b06ff607c6570dad793481d6efcb95335d2",
+  "droid_000037_0053.pt": "21b520f1769b84a32cd958e6891d196e7454392299419a9925b01ecb49c4464f",
+  "droid_000038_0121.pt": "1d1c47a9c19b135b66d1e6b26d7fc3cb9d31d397e206d3da015d423699e4e5aa",
+  "droid_000039_0146.pt": "ce67d8d082af81e1217a8386063cfdee6b6b14999899cd1bb5b8df83380776d4"
+ }
+}

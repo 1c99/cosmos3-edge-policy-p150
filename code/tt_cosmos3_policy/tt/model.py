@@ -59,6 +59,7 @@ class TtCosmos3:
         self.p = PROFILES[profile]
         self.mm = kernel(self.p.matmul_fidelity)
         self.sdpa_k = kernel(self.p.sdpa_fidelity)
+        self.und_sdpa_k = kernel(self.p.und_sdpa_fidelity)
         self.norm_k = kernel("HiFi4")
         self.cache_dir = Path(cache_dir) if cache_dir else None
         self.res_dtype = ttnn.float32 if self.p.residual_fp32 else ttnn.bfloat16
@@ -72,6 +73,8 @@ class TtCosmos3:
         grid = mesh.compute_with_storage_grid_size()
         self.sdpa = ttnn.SDPAProgramConfig(compute_with_storage_grid_size=grid, q_chunk_size=CHUNK,
                                            k_chunk_size=CHUNK, exp_approx_mode=self.p.sdpa_exp_approx)
+        self.und_sdpa = ttnn.SDPAProgramConfig(compute_with_storage_grid_size=grid, q_chunk_size=CHUNK,
+                                               k_chunk_size=CHUNK, exp_approx_mode=self.p.und_sdpa_exp_approx)
         self.scale = ARCH.head_dim ** -0.5
         h = ARCH.head_dim // 2
         rot = torch.zeros(ARCH.head_dim, ARCH.head_dim)
@@ -194,8 +197,8 @@ class TtCosmos3:
                 break
             q, k = self._rope(q, cos, sin), self._rope(k, cos, sin)
             o = ttnn.transformer.scaled_dot_product_attention(q, k, v, is_causal=True, scale=self.scale,
-                                                              program_config=self.sdpa,
-                                                              compute_kernel_config=self.sdpa_k)
+                                                              program_config=self.und_sdpa,
+                                                              compute_kernel_config=self.und_sdpa_k)
             o = ttnn.experimental.nlp_concat_heads(o)
             x = self._residual(x, ttnn.linear(o, lw["o"], compute_kernel_config=self.mm))
             x = self._residual(x, self._mlp(x, lw))

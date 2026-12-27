@@ -1,0 +1,2 @@
+The config attributes {'clip_output': False} were passed to AutoencoderKLWan, but are not expected and will be ignored. Please verify your config.json configuration file.
+{"sample": "droid_000001_0088", "split": "check", "control": null, "timing_ms": {"vae_encode": 879.4, "prefill": 201.6, "host_in": 73.1, "gen_pass": 1844.3, "host_out": 34.9, "denoise_total": 1964.7}}

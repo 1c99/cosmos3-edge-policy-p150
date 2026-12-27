@@ -1,0 +1,137 @@
+{
+ "label": "SEEN-DATA ESTIMATE on the record's 16 samples; not a result",
+ "bounds_on_record": {
+  "gate": 0.1856,
+  "heldout": 0.3389
+ },
+ "bf16_ref_max": {
+  "droid_000015_0043": 0.2246
+ },
+ "excursions_above_the_gate_bound": {
+  "droid_000003_0079": {
+   "variants_above_0.186": "3/25",
+   "range": [
+    0.2,
+    0.241
+   ],
+   "own_split_bound": 0.186,
+   "bf16_ref": 0.063
+  },
+  "droid_000008_0054": {
+   "variants_above_0.186": "3/25",
+   "range": [
+    0.317,
+    0.324
+   ],
+   "own_split_bound": 0.186,
+   "bf16_ref": 0.122
+  },
+  "droid_000018_0050": {
+   "variants_above_0.186": "4/25",
+   "range": [
+    0.19,
+    0.227
+   ],
+   "own_split_bound": 0.339,
+   "bf16_ref": 0.077
+  }
+ },
+ "per_tag": {
+  "fast_base": {
+   "variant": "fast",
+   "one_split_exact": 0.2923076923076923,
+   "two_splits_exact": 0.5846153846153846,
+   "two_splits_bootstrap": 0.51302,
+   "per_sample_err": {
+    "droid_000001_0088": 0.0375,
+    "droid_000002_0137": 0.0232,
+    "droid_000003_0079": 0.0519,
+    "droid_000007_0105": 0.0135,
+    "droid_000008_0054": 0.3239,
+    "droid_000009_0074": 0.15,
+    "droid_000010_0049": 0.0206,
+    "droid_000011_0184": 0.0171,
+    "droid_000012_0037": 0.0184,
+    "droid_000013_0143": 0.0236,
+    "droid_000014_0072": 0.0159,
+    "droid_000015_0043": 0.1787,
+    "droid_000016_0058": 0.0249,
+    "droid_000017_0052": 0.0295,
+    "droid_000018_0050": 0.0835,
+    "droid_000019_0045": 0.0374
+   }
+  },
+  "fast_fix": {
+   "variant": "cand:und3+gen_mm",
+   "one_split_exact": 0.0,
+   "two_splits_exact": 0.0,
+   "two_splits_bootstrap": 0.0,
+   "per_sample_err": {
+    "droid_000001_0088": 0.0108,
+    "droid_000002_0137": 0.0133,
+    "droid_000003_0079": 0.0132,
+    "droid_000007_0105": 0.0143,
+    "droid_000008_0054": 0.0466,
+    "droid_000009_0074": 0.0192,
+    "droid_000010_0049": 0.0114,
+    "droid_000011_0184": 0.0114,
+    "droid_000012_0037": 0.0147,
+    "droid_000013_0143": 0.0154,
+    "droid_000014_0072": 0.0086,
+    "droid_000015_0043": 0.0524,
+    "droid_000016_0058": 0.0119,
+    "droid_000017_0052": 0.0107,
+    "droid_000018_0050": 0.0194,
+    "droid_000019_0045": 0.0893
+   }
+  },
+  "accurate": {
+   "variant": "both:all",
+   "one_split_exact": 0.002797202797202797,
+   "two_splits_exact": 0.005594405594405594,
+   "two_splits_bootstrap": 0.026225,
+   "per_sample_err": {
+    "droid_000001_0088": 0.0089,
+    "droid_000002_0137": 0.0156,
+    "droid_000003_0079": 0.0598,
+    "droid_000007_0105": 0.0076,
+    "droid_000008_0054": 0.0085,
+    "droid_000009_0074": 0.1382,
+    "droid_000010_0049": 0.0073,
+    "droid_000011_0184": 0.0104,
+    "droid_000012_0037": 0.0066,
+    "droid_000013_0143": 0.0123,
+    "droid_000014_0072": 0.0117,
+    "droid_000015_0043": 0.1652,
+    "droid_000016_0058": 0.0078,
+    "droid_000017_0052": 0.0082,
+    "droid_000018_0050": 0.0612,
+    "droid_000019_0045": 0.0217
+   }
+  }
+ },
+ "any_of_the_three": {
+  "one_split_exact": 0.2923076923076923,
+  "two_splits_exact": 0.5846153846153846,
+  "two_splits_bootstrap": 0.51302
+ },
+ "perturbed_two_splits": {
+  "pool_hifi4_gen_matmuls": 0.188895,
+  "pool_all_25": 0.306315,
+  "pool_hifi4_gen_matmuls_variants": [
+   "both:all",
+   "both:matmul_hifi4",
+   "gen:all",
+   "gen:matmul_hifi4",
+   "cand:und3+gen_mm",
+   "cand:und_all+gen_mm",
+   "cand:und2+gen_mm",
+   "cand:und3+gen_mm_sdpa"
+  ]
+ },
+ "all_25_variants_two_splits_exact": {
+  "min": 0.0,
+  "median": 0.12307692307692308,
+  "max": 0.8186480186480186
+ }
+}

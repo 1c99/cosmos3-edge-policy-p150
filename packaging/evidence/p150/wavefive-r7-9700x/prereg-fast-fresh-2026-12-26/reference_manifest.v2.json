@@ -1,0 +1,362 @@
+{
+ "schema": "tt-med/reference-manifest/v2",
+ "port": "cosmos3-edge-policy-p150",
+ "port_commit": "490277495f5b3d26640653c8c55eab1579a79f2e",
+ "host": {
+  "label": "wavefive-r7-9700x",
+  "cpu": "AMD Ryzen 7 9700X 8-Core Processor",
+  "os": "Linux 7.0.0-44-generic",
+  "python": "3.12.12",
+  "torch": "2.11.0+cpu",
+  "numpy": "1.26.4",
+  "aten_cpu_capability": "AVX2",
+  "torch_threads": 8,
+  "interop_threads": 16,
+  "mkl": true,
+  "mkldnn": true,
+  "env": {
+   "ATEN_CPU_CAPABILITY": "avx2",
+   "MKL_CBWR": "AVX2,STRICT",
+   "ONEDNN_MAX_CPU_ISA": "AVX2",
+   "OMP_NUM_THREADS": "8",
+   "MKL_NUM_THREADS": "8"
+  },
+  "deviations": []
+ },
+ "entries": [
+  {
+   "role": "fp32",
+   "sample": "droid_000020_0091",
+   "split": "fresh_a",
+   "status": "ok",
+   "path": "fp32/droid_000020_0091.pt",
+   "sha256": "990e7a01e640c215093449b18964232da8e2ea359187ba51b807ef517a9ddd6e",
+   "bytes": 8671903,
+   "tensor_sha256": "f13a2f5ed90dd3e1bbd9cf489e4d7f5ee887137120b7997044813e734a33a68c"
+  },
+  {
+   "role": "fp32",
+   "sample": "droid_000021_0078",
+   "split": "fresh_a",
+   "status": "ok",
+   "path": "fp32/droid_000021_0078.pt",
+   "sha256": "29e087d88d333195da814ffdddc4e2de32fa5bc58eae222c9b2a5475ba53d965",
+   "bytes": 8745631,
+   "tensor_sha256": "dd34dbfb1405579a4f5c24128f0b335bd444efc1bf1ef67f7c993ecf05f68910"
+  },
+  {
+   "role": "fp32",
+   "sample": "droid_000022_0278",
+   "split": "fresh_a",
+   "status": "ok",
+   "path": "fp32/droid_000022_0278.pt",
+   "sha256": "ebaa8dce4ee9c63630453a6c677bf29bf438cdbb6759772b8e8b23cf8895dfc4",
+   "bytes": 8794783,
+   "tensor_sha256": "e9d598717cb5595c882d415a66f6907369164838ed10a98dafe093bffd6adcde"
+  },
+  {
+   "role": "fp32",
+   "sample": "droid_000023_0056",
+   "split": "fresh_a",
+   "status": "ok",
+   "path": "fp32/droid_000023_0056.pt",
+   "sha256": "9515f311fa700c8916dd86ce418598499ba8da1461c3c316b99220afd90b4786",
+   "bytes": 8721055,
+   "tensor_sha256": "0f6e428791deb20d8d1c41d3da612f0a3f67c45890f8f1ca2c16f01ab91b7f81"
+  },
+  {
+   "role": "fp32",
+   "sample": "droid_000025_0074",
+   "split": "fresh_a",
+   "status": "ok",
+   "path": "fp32/droid_000025_0074.pt",
+   "sha256": "dfd1be8266b996c41bec305222173c491a0b554a79eb15270027d014ca36e282",
+   "bytes": 8770207,
+   "tensor_sha256": "c0320d3213f15e59263883673b485998b5a530e1d14e1f6801ba27970714af2f"
+  },
+  {
+   "role": "fp32",
+   "sample": "droid_000026_0091",
+   "split": "fresh_a",
+   "status": "ok",
+   "path": "fp32/droid_000026_0091.pt",
+   "sha256": "2ee939fc6167b4dbd4eef845b4a723d76d3a2d7e6cdcb423db7bebcbe150502b",
+   "bytes": 8770207,
+   "tensor_sha256": "98fe51e3a3049c3a35a38fbfccf0f484e1dd09bb3f8e8c03f048e903afe408dc"
+  },
+  {
+   "role": "fp32",
+   "sample": "droid_000027_0098",
+   "split": "fresh_a",
+   "status": "ok",
+   "path": "fp32/droid_000027_0098.pt",
+   "sha256": "95913eb5633191300b5214f02e72ed46743c02299846899d36674517c3c37b94",
+   "bytes": 8647327,
+   "tensor_sha256": "d91e00f2690c7e718c3ec2b743f318de6945021a4e64ce1d07e638699785b59a"
+  },
+  {
+   "role": "fp32",
+   "sample": "droid_000028_0069",
+   "split": "fresh_a",
+   "status": "ok",
+   "path": "fp32/droid_000028_0069.pt",
+   "sha256": "03e99c882e82608b0d37d802540d54eacefb497a504bcf078690e1f0fba13e3f",
+   "bytes": 8647327,
+   "tensor_sha256": "2905328c945ecd2342a1ebf201d9234716dc8a9dc1159090845cdf78dd1ff8c5"
+  },
+  {
+   "role": "fp32",
+   "sample": "droid_000030_0033",
+   "split": "fresh_b",
+   "status": "ok",
+   "path": "fp32/droid_000030_0033.pt",
+   "sha256": "363d88982d9d3f5cc46e61748fc1e64b07fa83d409c92684ae7255d8424430e8",
+   "bytes": 8745631,
+   "tensor_sha256": "8892d0e4aac97f0624073aaf7c9993ed53189202137ae7a68092c2c9a4267e8e"
+  },
+  {
+   "role": "fp32",
+   "sample": "droid_000031_0237",
+   "split": "fresh_b",
+   "status": "ok",
+   "path": "fp32/droid_000031_0237.pt",
+   "sha256": "794964990d351c5697b988d9185eb122262b32635519ae491dd6dd5f4be01e89",
+   "bytes": 8819359,
+   "tensor_sha256": "2e1366ab7fa479090ae9e87209882079bffc2bb65c986a439ef59ffb931bbed8"
+  },
+  {
+   "role": "fp32",
+   "sample": "droid_000032_0037",
+   "split": "fresh_b",
+   "status": "ok",
+   "path": "fp32/droid_000032_0037.pt",
+   "sha256": "b4e14b4d3cbb4d97682932bb06b317771f8de727a70cdb73b57b7e3dcbdd278a",
+   "bytes": 8647327,
+   "tensor_sha256": "65a06cc0b55128b42a8bb11f494826024df9e162f833af0a5d84e09cae4354c9"
+  },
+  {
+   "role": "fp32",
+   "sample": "droid_000035_0154",
+   "split": "fresh_b",
+   "status": "ok",
+   "path": "fp32/droid_000035_0154.pt",
+   "sha256": "a73427d66f0202848bf94a3dc4a8f2b110c141b8d8c4bc878da54bef9f2de836",
+   "bytes": 8893087,
+   "tensor_sha256": "955c777fc599b4cca9130854de69a63a4f9af670318889dbc5e551864f987695"
+  },
+  {
+   "role": "fp32",
+   "sample": "droid_000036_0034",
+   "split": "fresh_b",
+   "status": "ok",
+   "path": "fp32/droid_000036_0034.pt",
+   "sha256": "7edc3fdc1cc1acc2a1be6fcbf70d4b06ff607c6570dad793481d6efcb95335d2",
+   "bytes": 8671903,
+   "tensor_sha256": "395d200ec470ba861f09c1c20f6ffdda06ddfde18370f4ce7a0b5f5b883296c3"
+  },
+  {
+   "role": "fp32",
+   "sample": "droid_000037_0053",
+   "split": "fresh_b",
+   "status": "ok",
+   "path": "fp32/droid_000037_0053.pt",
+   "sha256": "21b520f1769b84a32cd958e6891d196e7454392299419a9925b01ecb49c4464f",
+   "bytes": 8794783,
+   "tensor_sha256": "5c5aed4aaef26f0ae466d582a57fb6a824ce84ae7c1d9e2271bdd4f01bed712b"
+  },
+  {
+   "role": "fp32",
+   "sample": "droid_000038_0121",
+   "split": "fresh_b",
+   "status": "ok",
+   "path": "fp32/droid_000038_0121.pt",
+   "sha256": "1d1c47a9c19b135b66d1e6b26d7fc3cb9d31d397e206d3da015d423699e4e5aa",
+   "bytes": 8819359,
+   "tensor_sha256": "c389a4bd6cd6b88d23c664fbceeb45e00f963d5b76c32f233a2dcfb9056528cb"
+  },
+  {
+   "role": "fp32",
+   "sample": "droid_000039_0146",
+   "split": "fresh_b",
+   "status": "ok",
+   "path": "fp32/droid_000039_0146.pt",
+   "sha256": "ce67d8d082af81e1217a8386063cfdee6b6b14999899cd1bb5b8df83380776d4",
+   "bytes": 9138847,
+   "tensor_sha256": "23903ad1097b5ffb2fd0e46293fd5e9a3f1eaebb3663f1046effc972c4cf4126"
+  },
+  {
+   "role": "bf16",
+   "sample": "droid_000020_0091",
+   "split": "fresh_a",
+   "status": "ok",
+   "path": "bf16/droid_000020_0091.pt",
+   "sha256": "0f14e8a343e4a6afe1515cad2ac4a5dbdadfe8a563ed40d91ff8517703844cbb",
+   "bytes": 8671903,
+   "tensor_sha256": "3d6121932a284c4daf2220c35c1dc8c817a9e2151d670cf3c1a5cbabc01fa22b"
+  },
+  {
+   "role": "bf16",
+   "sample": "droid_000021_0078",
+   "split": "fresh_a",
+   "status": "ok",
+   "path": "bf16/droid_000021_0078.pt",
+   "sha256": "72cca08ff924a26291e7ea8277eff36c0d526cfafea7444d43c8eef00e920657",
+   "bytes": 8745631,
+   "tensor_sha256": "bde6b57b63a543cb3424aa5df5f4180c7abe32e2e195361c66e0ada638d10d9f"
+  },
+  {
+   "role": "bf16",
+   "sample": "droid_000022_0278",
+   "split": "fresh_a",
+   "status": "ok",
+   "path": "bf16/droid_000022_0278.pt",
+   "sha256": "75c42da9f461d2cd8e1b0b47f06a0dd5ccb0528497547be12079ea0410363e5a",
+   "bytes": 8794783,
+   "tensor_sha256": "8e74eefb4fc7e608e585680e7f8a8ae0703af06ba5077ae0749e5e3088d2af3c"
+  },
+  {
+   "role": "bf16",
+   "sample": "droid_000023_0056",
+   "split": "fresh_a",
+   "status": "ok",
+   "path": "bf16/droid_000023_0056.pt",
+   "sha256": "644b23470204b8d6584f45de0c3a45a02e44217d7b945293e974ab988f342314",
+   "bytes": 8721055,
+   "tensor_sha256": "6857390221cea9c51197f0b0ad144aaaee88857c41dcb0127958823ad4430968"
+  },
+  {
+   "role": "bf16",
+   "sample": "droid_000025_0074",
+   "split": "fresh_a",
+   "status": "ok",
+   "path": "bf16/droid_000025_0074.pt",
+   "sha256": "a0cb6b772069840ce1d3d1a1c709d71d0e95eb99273a6ca7f495305ed9472132",
+   "bytes": 8770207,
+   "tensor_sha256": "0fbd586527e94caa7b45af7d7def13b6418768bc0d491a296dc57433f0f69afb"
+  },
+  {
+   "role": "bf16",
+   "sample": "droid_000026_0091",
+   "split": "fresh_a",
+   "status": "ok",
+   "path": "bf16/droid_000026_0091.pt",
+   "sha256": "4691ac254ab974ace813e0849a1f7441f58668a9c5af2e014debc35e8a34a934",
+   "bytes": 8770207,
+   "tensor_sha256": "f833be5838d79e1d7de4997db815e31cbf52c7d9dc3ce3d8729af2ab963da525"
+  },
+  {
+   "role": "bf16",
+   "sample": "droid_000027_0098",
+   "split": "fresh_a",
+   "status": "ok",
+   "path": "bf16/droid_000027_0098.pt",
+   "sha256": "b11adbdb2f5f69e71014509bc4ffed56b63f7a223e543a5a928895f1a0c2ec55",
+   "bytes": 8647327,
+   "tensor_sha256": "d2ee7404c1cd1b45f48031ec6d8227d1635a8dd0c78149ee2dc9d9aa0828dd9b"
+  },
+  {
+   "role": "bf16",
+   "sample": "droid_000028_0069",
+   "split": "fresh_a",
+   "status": "ok",
+   "path": "bf16/droid_000028_0069.pt",
+   "sha256": "7300a27a5054be1b927b46c6a1798981df1024c90be5eb7662af05af1d815fbb",
+   "bytes": 8647327,
+   "tensor_sha256": "e45ca475800ec14ed50d9058cad97673ffb16e47713afb538563867cf4d9bf97"
+  },
+  {
+   "role": "bf16",
+   "sample": "droid_000030_0033",
+   "split": "fresh_b",
+   "status": "ok",
+   "path": "bf16/droid_000030_0033.pt",
+   "sha256": "ad1ae40452d5b2c2617b48406a256f9d8585ac9ab6f303298786fa64a2f2feb8",
+   "bytes": 8745631,
+   "tensor_sha256": "10a18a1b8320b42ac2fb723456e053377d7181b011d158a630b942d07899479a"
+  },
+  {
+   "role": "bf16",
+   "sample": "droid_000031_0237",
+   "split": "fresh_b",
+   "status": "ok",
+   "path": "bf16/droid_000031_0237.pt",
+   "sha256": "768ae40611f9340fdb93c447039f391871684ff5aef86b9942bb02663053c571",
+   "bytes": 8819359,
+   "tensor_sha256": "750a1902d4e0e843365b8e5dc78206f5da90b0bd33aecfa771dd4e4f3399327b"
+  },
+  {
+   "role": "bf16",
+   "sample": "droid_000032_0037",
+   "split": "fresh_b",
+   "status": "ok",
+   "path": "bf16/droid_000032_0037.pt",
+   "sha256": "7b84758ebd87022835743f4a82625cd21387038a93a012e86b7afb4154166834",
+   "bytes": 8647327,
+   "tensor_sha256": "586b750f1acfb494fe8bdb08d48fc901429b3674fc3b2dfd73827f360cd9b826"
+  },
+  {
+   "role": "bf16",
+   "sample": "droid_000035_0154",
+   "split": "fresh_b",
+   "status": "ok",
+   "path": "bf16/droid_000035_0154.pt",
+   "sha256": "12eb24ec08b6ea47bf9abab7864802b0b86666283ae8ae60625145cd29840dd5",
+   "bytes": 8893087,
+   "tensor_sha256": "69e2555e4f615eea97226ea8390130bfe690d70b106ea27757272689343f196f"
+  },
+  {
+   "role": "bf16",
+   "sample": "droid_000036_0034",
+   "split": "fresh_b",
+   "status": "ok",
+   "path": "bf16/droid_000036_0034.pt",
+   "sha256": "c26e346ed05058ddf7eb9aa3c626cab32d42f64d5f9f45b8c24a2aa4ea973bf8",
+   "bytes": 8671903,
+   "tensor_sha256": "c4447cb1d5989534d93597fee743d7a427a06eadc302e3df987f591832b8484a"
+  },
+  {
+   "role": "bf16",
+   "sample": "droid_000037_0053",
+   "split": "fresh_b",
+   "status": "ok",
+   "path": "bf16/droid_000037_0053.pt",
+   "sha256": "f6a77bead5156199325bf262ddce6ef4cd8f60d46715675996fceb0f4e81bfd7",
+   "bytes": 8794783,
+   "tensor_sha256": "3bdec0dc2b0697a3c0b2e7ba4d629f335d8ee685f5adcdefdf9852400af1a1f2"
+  },
+  {
+   "role": "bf16",
+   "sample": "droid_000038_0121",
+   "split": "fresh_b",
+   "status": "ok",
+   "path": "bf16/droid_000038_0121.pt",
+   "sha256": "997918a5e28cec5bdfaa572b020aaf27dffd0bb3164d4e6c063f58a53ed9cd50",
+   "bytes": 8819359,
+   "tensor_sha256": "efb4e9a142b72fba3b58a03bf2c19032c2b9f61f31775a266b13357c94dbf000"
+  },
+  {
+   "role": "bf16",
+   "sample": "droid_000039_0146",
+   "split": "fresh_b",
+   "status": "ok",
+   "path": "bf16/droid_000039_0146.pt",
+   "sha256": "01edf9afd7015dc1dbae9aebd5e65035eff58e6f3cff07c074bab0224ecfdc4c",
+   "bytes": 9138847,
+   "tensor_sha256": "eebc892ba0b5f230b1a0405ad20218322995a123e04af719044d5185bd7cb34e"
+  }
+ ],
+ "reference": {
+  "model": "nvidia/Cosmos3-Edge-Policy-DROID@acdc72b2dec7057255a43b9a9c35f8e1d5bd69ab",
+  "code": "diffusers 0.43.0 Cosmos3OmniTransformer + AutoencoderKLWan, port glue tt_cosmos3_policy.host (DROID contract)",
+  "seed": 0,
+  "compared_tensor": "actions [32, 8]",
+  "code_files": [
+   "code/tt_cosmos3_policy/reference/model.py",
+   "code/tt_cosmos3_policy/host/request.py",
+   "code/tt_cosmos3_policy/host/sampler.py",
+   "code/tt_cosmos3_policy/host/samples.py",
+   "code/tt_cosmos3_policy/arch.py",
+   "code/scripts/make_refs.py"
+  ]
+ }
+}

@@ -1,0 +1,6 @@
+2026-12-26T05:20:55+09:00 start commit 4c469fcbd8b5944d27c373f44039f008469d434b dirty=2
+4fb775363eb7cc627bd7f9c1486f5363ff234dd5490fb766ff901ebbcd51e923  dev/fast_profile_diag.py
+The config attributes {'clip_output': False} were passed to AutoencoderKLWan, but are not expected and will be ignored. Please verify your config.json configuration file.
+{"variant": "both:all", "s": 50.5, "fails": [], "equal_record": {"fast": false, "accurate": true}}
+{"variant": "fast", "s": 38.3, "fails": ["gate/und_kv_l13_pcc", "gate/und_kv_l27_pcc", "gate/gripper_abs_err", "heldout/und_kv_l13_pcc", "heldout/und_kv_l27_pcc"], "equal_record": {"fast": true, "accurate": false}}
+2026-12-26T05:22:51+09:00 rc=0

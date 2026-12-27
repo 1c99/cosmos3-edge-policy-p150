@@ -1,0 +1,36 @@
+{
+ "what": "The record's seen-sample device outputs droid_000001_0088.pt, hashed read-only on the test PC before the freeze (no card, nothing written). actions_tensor_sha256 is refmanifest.tensor_sha256 of out['actions'], the value fresh_v2.SEEN_ACTIONS pins for each tag's seen-sample check (Claude review 4, N1).",
+ "measured": "2026-12-26, test PC, python -B, torch.load(map_location='cpu')",
+ "root": "$D = ~/data/cosmos3-edge-policy-p150",
+ "files": {
+  "device/fast/eager/droid_000001_0088.pt": {
+   "file_sha256": "244cecbe532894ad63cc07da835b03eb84a51d6509eb46af602a683d2a7753a9",
+   "bytes": 6390105,
+   "actions_tensor_sha256": "08976e8116cd0b3dc4297bac7db3bfcff304c7b000328feecf4cb2a62c135c4e",
+   "profile": "fast",
+   "mode": "eager"
+  },
+  "device/accurate/eager/droid_000001_0088.pt": {
+   "file_sha256": "371addaab04907df8182116e60b80adddc2d6cd264a206de9c73eeecd10a9459",
+   "bytes": 6390105,
+   "actions_tensor_sha256": "9348a3f2696dffee1532449493b88979bf20c408c7071c4e65bc9307a3de7576",
+   "profile": "accurate",
+   "mode": "eager"
+  },
+  "device_v2b/fast/eager/droid_000001_0088.pt": {
+   "file_sha256": "975deffc962ef459b02990f8146fd65bc78fea12a102b0bca1a951202b746b44",
+   "bytes": 6390105,
+   "actions_tensor_sha256": "08976e8116cd0b3dc4297bac7db3bfcff304c7b000328feecf4cb2a62c135c4e",
+   "profile": "fast",
+   "mode": "eager"
+  },
+  "device_v2b/accurate/eager/droid_000001_0088.pt": {
+   "file_sha256": "5b2dbeae9e0dd4ad713e464b75b8c9748f6b7ca32432358c7a01cd2a1a39dcb8",
+   "bytes": 6390105,
+   "actions_tensor_sha256": "9348a3f2696dffee1532449493b88979bf20c408c7071c4e65bc9307a3de7576",
+   "profile": "accurate",
+   "mode": "eager"
+  }
+ },
+ "result": "fast_base's pin 08976e81... equals the record's device/fast/eager chunk (and device_v2b's); both accurate tags' pin 9348a3f2... equals device/accurate/eager. No pin changed. The file sha256 values differ between folders because the files also hold timings; the action chunks are equal."
+}

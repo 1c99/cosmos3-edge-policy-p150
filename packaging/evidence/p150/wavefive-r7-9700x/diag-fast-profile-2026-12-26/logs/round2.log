@@ -1,0 +1,11 @@
+2026-12-26T05:36:31+09:00 start commit 4c469fcbd8b5944d27c373f44039f008469d434b dirty=2
+34c48b5b350015d4bf4ccbe3bc7278a760a6ee9f43ff7c0360d0ab93c7774525  dev/fast_profile_diag.py
+The config attributes {'clip_output': False} were passed to AutoencoderKLWan, but are not expected and will be ignored. Please verify your config.json configuration file.
+{"variant": "both:all", "s": 41.1, "fails": [], "equal_record": {"fast": false, "accurate": true}}
+{"variant": "fast", "s": 30.0, "fails": ["gate/und_kv_l13_pcc", "gate/und_kv_l27_pcc", "gate/gripper_abs_err", "heldout/und_kv_l13_pcc", "heldout/und_kv_l27_pcc"], "equal_record": {"fast": true, "accurate": false}}
+{"variant": "und:matmul_hifi4+exp_exact", "s": 29.9, "fails": ["gate/und_kv_l27_pcc", "gate/velocity_video_pcc"], "equal_record": {"fast": false, "accurate": false}}
+{"variant": "cand:und3+gen_mm", "s": 33.2, "fails": [], "equal_record": {"fast": false, "accurate": false}}
+{"variant": "cand:und_all+gen_mm", "s": 33.6, "fails": [], "equal_record": {"fast": false, "accurate": false}}
+{"variant": "cand:und2+gen_mm", "s": 33.3, "fails": ["gate/und_kv_l27_pcc", "gate/gripper_abs_err"], "equal_record": {"fast": false, "accurate": false}}
+{"variant": "cand:und3+gen_mm_sdpa", "s": 33.6, "fails": [], "equal_record": {"fast": false, "accurate": false}}
+2026-12-26T05:40:47+09:00 rc=0

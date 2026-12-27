@@ -1,0 +1,13 @@
+{
+ "step": "fetch",
+ "stamp": "2026-12-26T220201.638+0900",
+ "try": 1,
+ "anchor": "05ac683c0da4477d26a5d386b49490fdf0543e0d",
+ "started": "2026-12-26T22:02:01.638+09:00",
+ "files": 64,
+ "bytes": 70247959,
+ "status": "complete",
+ "reason": null,
+ "finished": "2026-12-26T22:03:29.512+09:00",
+ "folder": "droid"
+}

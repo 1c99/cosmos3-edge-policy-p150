@@ -61,7 +61,7 @@ serve:
 
 serve_profiles:
   - name: fast
-    description: "bf16 weights, HiFi2 matmuls with fp32 accumulation, SDPA with the approximate exponential, bf16 rope; fp32 residual stream"
+    description: "bf16 weights, HiFi4 matmuls with fp32 accumulation; und prefill SDPA at HiFi4 with the exact exponential, gen SDPA at HiFi2 with the approximate exponential; bf16 rope; fp32 residual stream"
     env: {COSMOS3_POLICY_PROFILE: fast}
   - name: accurate
     description: "bf16 weights, HiFi4 matmuls and SDPA with fp32 accumulation and the exact exponential, fp32 rope and residual stream"
@@ -134,8 +134,11 @@ card:
     Ubuntu 24.04.5, tt-metal 18b718f8.
 
     The two profiles differ only on the device: `accurate` runs every matmul and the attention at HiFi4 with fp32
-    accumulation, the exact exponential and rope in fp32; `fast` runs the matmuls at HiFi2, the attention with the
-    approximate exponential and rope in bf16. Both keep bf16 weights (the checkpoint's dtype), an fp32 residual
+    accumulation, the exact exponential and rope in fp32; `fast` runs every matmul at HiFi4 with fp32 accumulation and
+    the understanding prefill's causal attention at HiFi4 with the exact exponential, but the generation passes'
+    attention at HiFi2 with the approximate exponential, and rope in bf16 (rotate_half as a matmul with a fixed +-1
+    matrix). `fast` changed on 2026-12-26; the old setting ran the matmuls at HiFi2 and the understanding attention
+    like the generation attention. The 2026-12-15 results below are of the old setting. Both keep bf16 weights (the checkpoint's dtype), an fp32 residual
     stream, and the host parts in fp32 (request transform, VAE encode of the observation, input projections, output
     heads, UniPC). Agreement with the fp32 CPU reference means: the same observation, the same seed and the same
     noise tensors through diffusers 0.43.0's Cosmos3 transformer and Wan2.2 VAE in float32 on the same PC, driven by
@@ -152,10 +155,11 @@ card:
     Observations: 16 DROID 1.0.1 frames, one per episode (gate split: 8 episodes, held-out split: the next 8). The
     held-out rows were never used to choose the device precision.
 
-    v2 verdicts (`gates_v2.json`): `accurate`, the default profile, passes all 26 rows (13 metrics, gate and held-out
-    split). `fast` passes 21 of 26 and fails 5: the und keys and values at layers 13 and 27 on both splits, and the
+    v2 verdicts on record (`gates_v2.json`): `accurate`, the default profile, passes all 26 rows (13 metrics, gate and
+    held-out split). The old `fast` passes 21 of 26 and fails 5: the und keys and values at layers 13 and 27 on both splits, and the
     gripper error on the gate split. One failed row makes the port verdict FAIL, so the recorded v2 verdict is FAIL,
-    set by the `fast` profile alone. A failed row is marked (FAIL) in the tables below.
+    set by the old `fast` setting alone. A failed row is marked (FAIL) in the tables below. The `fast` columns of both
+    tables are the old setting (2026-12-15).
 
     | eval | split | this package, fast (p150) | this package, accurate (p150) | fp32 CPU reference | N |
     | --- | --- | --- | --- | --- | --- |
@@ -185,22 +189,36 @@ card:
     bound of the gate / held-out split. S1 runs on the host in fp32 in both the package and the reference.
 
     - Trace equals eager: on the 8 gate observations the traced chunk equals the eager chunk bit for bit in both
-      profiles (16 of 16, `device_runs/*.log_traced_gate.json`).
+      profiles (16 of 16, `device_runs/*.log_traced_gate.json`; `fast` here is the old setting).
     - Negative controls: the four pre-registered controls (domain 7 action heads, zeroed state row, another
       episode's prompt, the action head's output channels shifted) ran on the device on the gate split in accurate,
       and each fails all four S4 rows of the gate-split bounds, as required (4 of 4, `gates_v2.json`). The closest
       miss is the prompt swap's joint error, 41.92 degrees against the 41.66 bound.
-    - The fast profile's und keys and values miss their bound on every one of the 16 observations at layers 13 and
+    - The old `fast` setting's und keys and values miss their bound on every one of the 16 observations at layers 13 and
       27 (worst PCC 0.999367 and 0.998142); layer 0 passes. A diagnostic run on one gate observation after the v2 run
       points to the approximate exponential of the und attention: layer-27 PCC 0.99843 in fast, 0.99963 with the
-      exact exponential, 0.99987 with every accurate setting (`checks/fast_und_diag.json`; the gated profile is
-      unchanged).
+      exact exponential, 0.99987 with every accurate setting (`checks/fast_und_diag.json`). The 2026-12-26 change gives
+      the und attention HiFi4 and the exact exponential.
+
+    ### Fresh check of the `fast` change
+
+    The v2 result on record (2026-12-15) stays **FAIL** and comes first: `accurate` passed 26 of 26 rows, `fast` (the old
+    setting) 21 of 26.
+
+    A separate check, pre-registered before any download (`docs/PREREG_FAST_FRESH_2026-12-26.md`), compared the device
+    with the fp32 CPU reference under the v2 bound on 16 new DROID samples. Its result is **H PASS**: the new `fast`
+    passes all 26 rows, the worst at 0.77 of its bound; `accurate` is bit for bit what it was before the change; the old
+    `fast` fails 5 rows on the same samples. No task success is measured. Evidence:
+    `packaging/evidence/p150/wavefive-r7-9700x/prereg-fast-fresh-2026-12-26/`.
+
+    Three departures are disclosed, one of them (D3) from a rule of the pre-registration. None changed a record. D1: the `fast_fix` step started at a 1-minute load of 7.40, above the lead's own limit of 7 (not a rule of the pre-registration); the check of the load ran in a separate call and raced the start. This is an accuracy check, not a speed run. D2: while `fast_fix` ran, the lead edited its wrapper script in place for a few seconds and then restored the exact bytes; the wrapper was blocked in its Python child the whole time, and the tool had committed its records before the wrapper went on. D3: the lead's hand-off checks ran `git status` in the registered checkout between steps, which section 4 of the pre-registration rules out; no index lock was left, and every later step's index-lock guard passed.
 
     ### Speed on a p150a
 
     Measured on 2026-12-15 on one p150a (worker dispatch, 11 x 10 grid, 1 command queue), batch 1, gate observation
     `droid_000001_0088`, seed 0, traced. Rows are warm p50 and p90 over 10 calls after 2 warm-up calls; the card lock
-    was held for each run (`code/scripts/bench.py`, `speed/bench.<profile>.json`).
+    was held for each run (`code/scripts/bench.py`, `speed/bench.<profile>.json`). The `fast` columns here are the old
+    setting.
 
     | Path | fast p50 · p90 ms | accurate p50 · p90 ms | N |
     |---|---:|---:|---:|
@@ -210,10 +228,17 @@ card:
     | 8 gen passes (trace replay + read back of the gen hidden) | 1649.2 · 1650.7 | 2315.7 · 2318.2 | 10 |
     | 2 und prefills (trace replay) | 59.7 · 61.0 | 64.1 · 65.0 | 10 |
 
+    Speed of the new `fast`: 2026-12-27, quiet host, traced, median of 4 blocks (range of the block p50 values).
+    Python call: new `fast` 2632.6 ms (2619.7 to 2641.5), old `fast` 2510.3 ms (2501.6 to 2519.0), `accurate` 3175.7
+    ms (3167.3 to 3202.9). Of which policy on the device with its host loop: new `fast` 1927.9 ms (1926.5 to 1928.6),
+    old `fast` 1796.1 ms (1793.3 to 1798.6), `accurate` 2471.5 ms (2470.2 to 2476.1). The new `fast` is slower than
+    the old one; `accurate` stays the default. Evidence:
+    [speed-fast-fix-2026-12-27](packaging/evidence/p150/wavefive-r7-9700x/speed-fast-fix-2026-12-27/README.md).
+
     One chunk covers 32 steps at 15 Hz (2.13 s of motion). A gen pass over 3,200 rows takes about 290 ms in accurate
-    and 206 ms in fast; in one layer the attention over 3,456 keys takes 3.6 ms of 10.5 ms in accurate
-    (`dev/profile_pass.py`). The whole call fits the 6.4 s budget of a 5 Hz control loop in both profiles, not the
-    2.13 s of 15 Hz.
+    and 206 ms in the old `fast`; in one layer the attention over 3,456 keys takes 3.6 ms of 10.5 ms in accurate
+    (`dev/profile_pass.py`). In the 2026-12-15 runs the whole call fits the 6.4 s budget of a 5 Hz control loop in `accurate` and the old `fast`,
+    not the 2.13 s of 15 Hz.
   limitations: |
     - Research use only. Not a medical device, not for diagnosis, and not for any clinical decision.
     - Not for controlling a robot near people without the safeguards of a real robot stack. NVIDIA describes the
@@ -223,18 +248,20 @@ card:
       NVIDIA's own policy server (cosmos-framework) needs CUDA. The pure-Python parts of the transform equal
       cosmos-framework's; the noise draw does not follow its generator order, so a chunk for a given seed differs from
       the upstream server's.
-    - The `fast` profile fails 5 of its 26 v2 rows, so the recorded v2 verdict of the port is FAIL; `accurate`, the
-      default, passes all 26. In plain words: in fast, the understanding tower's keys and values at layers 13 and 27
+    - The recorded v2 verdict of the port is FAIL: the old `fast` setting fails 5 of its 26 v2 rows; `accurate`, the
+      default, passes all 26. The changed `fast` was checked separately, on other samples (see the fresh check above);
+      that does not change the record. In plain words: in the old `fast`, the understanding tower's keys and values at layers 13 and 27
       are further from fp32 than the bf16 CPU run is, on all 16 observations (on both splits); and on one gate
-      observation (`droid_000008_0054`) the fast gripper command is off by up to 0.324 against a bound of 0.186, while
-      the other 15 observations stay within their gripper bounds. The action chunks of fast otherwise pass (action
+      observation (`droid_000008_0054`) its gripper command is off by up to 0.324 against a bound of 0.186, while
+      the other 15 observations stay within their gripper bounds. Its action chunks otherwise pass (action
       PCC, NRMSE and joint error on both splits). Use `accurate` where agreement with the reference matters.
-    - The worst device errors against fp32 (up to 15.6 degrees of joint position in accurate and 21.2 in fast, on the
+    - The worst device errors against fp32 (up to 15.6 degrees of joint position in accurate and 21.2 in the old `fast`, on the
       held-out split) come from a 4-step sampler with guidance 3.0, which the bf16 CPU run of the same code shows at a
       larger scale (up to 71.8 degrees on the held-out split). The device outputs the verdicts score were recorded,
       and compared with the fp32 references, before the bounds existed; the bounds are a fixed function of the
       references (K and the floors of the pre-registration). The scored outputs are those of the v2 device run at
-      `62b1e13`; the later speed change reproduces them bit for bit on the gate split (`run_summary.json`).
+      `62b1e13`; the later speed change reproduces them bit for bit on the gate split (`run_summary.json`). The
+      2026-12-26 change to `fast` came after both.
     - The S4 action rows separate little. The bf16 CPU run is itself up to 27.7 degrees of joint position and 0.122
       of gripper away from fp32 on the gate split (71.8 degrees and 0.225 on the held-out split), so those bounds are
       wide; the four negative controls still fail them. The S2 and S3 stage rows carry the precision signal.

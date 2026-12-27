@@ -1,0 +1,77 @@
+{
+ "prereg": "docs/PREREG_FAST_FRESH_2026-12-26.md",
+ "freeze_commit": "05ac683c0da4477d26a5d386b49490fdf0543e0d",
+ "reviewed_commit": "f817c235288e88bfc2667e6d79d3934e11911629",
+ "anchor": "2a7849ffb1d7b39f57030b768d0ac98a65b447a1",
+ "tool_head": "2a7849ffb1d7b39f57030b768d0ac98a65b447a1",
+ "tool_code_tree": "2f4b8edc1dce4bfad1367a22e8e9ab46648a906f",
+ "clone": "~/diag/cosmos3-fast",
+ "clone_head": "2a7849ffb1d7b39f57030b768d0ac98a65b447a1",
+ "clone_code_tree": "2f4b8edc1dce4bfad1367a22e8e9ab46648a906f",
+ "sample_manifest_sha256": "8df0121f35ad445c6d88e8f71fcac49392871d6edc44e95843032af9aeb18c68",
+ "ref_manifest_sha256": "8de157086d6eb3ad165e1f7a9331c88d479cccfeb0151a10142b705290fdc07f",
+ "tt_metal": {
+  "home": "~/tt-metal",
+  "head": "18b718f8cc9c9f15ecec754e28489d1dc915dd81",
+  "dirty": false
+ },
+ "python": {
+  "executable": "~/tt-metal/python_env/bin/python",
+  "version": "3.12.12",
+  "venv": "~/tt-metal/python_env"
+ },
+ "env": {
+  "TT_METAL_HOME": "~/tt-metal",
+  "TT_DISPATCH_CORE_TYPE": "worker",
+  "TT_LOGGER_LEVEL": "error"
+ },
+ "nice": 10,
+ "card_lock": "~/.p150.lock",
+ "tag": "fast_fix",
+ "profile": "fast",
+ "side": "fix",
+ "stamp": "2026-12-27T053736.342+0900",
+ "attempt": 1,
+ "note": null,
+ "timeout_s": 3600,
+ "cmds": {
+  "seen": [
+   "~/diag/cosmos3-fast/code/scripts/e2e_device.py",
+   "--samples",
+   "~/data/cosmos3-edge-policy-p150/fresh-2026-12-26/device/fast_fix.partial/seen_samples",
+   "--out",
+   "~/data/cosmos3-edge-policy-p150/fresh-2026-12-26/device/fast_fix.partial/seen",
+   "--profile",
+   "fast",
+   "--mode",
+   "eager",
+   "--cache",
+   "~/data/cosmos3-edge-policy-p150/ttnn_cache/fast",
+   "--splits",
+   "seen"
+  ],
+  "fresh": [
+   "~/diag/cosmos3-fast/code/scripts/e2e_device.py",
+   "--samples",
+   "~/data/cosmos3-edge-policy-p150/fresh-2026-12-26/samples",
+   "--out",
+   "~/data/cosmos3-edge-policy-p150/fresh-2026-12-26/device/fast_fix.partial",
+   "--profile",
+   "fast",
+   "--mode",
+   "eager",
+   "--cache",
+   "~/data/cosmos3-edge-policy-p150/ttnn_cache/fast",
+   "--splits",
+   "fresh_a",
+   "fresh_b"
+  ]
+ },
+ "cache": "~/data/cosmos3-edge-policy-p150/ttnn_cache/fast",
+ "cache_before": {
+  "files": 421,
+  "bytes": 5652805504,
+  "listing_sha256": "0a79f751deb91a22e3b9dc2b1a23858da8efd9b4848f6c6ed47176945f02d7b1"
+ },
+ "started": "2026-12-27T05:37:36.342+09:00"
+}

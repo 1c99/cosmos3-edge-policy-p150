@@ -1,0 +1,23 @@
+{
+ "prereg": "docs/PREREG_FAST_FRESH_2026-12-26.md section 2 (pre-freeze checks; decide nothing about H)",
+ "sample": "droid_000001_0088",
+ "head": "742a3391e673b2f845d7eeeaae47e3c9a64154fa",
+ "code_tree": "cd78927ca78f7538e5a87fb2104deb1743f1e267",
+ "code_problems_vs_fix": [],
+ "rc": {
+  "fast": 0,
+  "accurate": 0
+ },
+ "fast": {
+  "actions_tensor_sha256": "e537d05f7d2a00b1a0f07e6f233dfaa68e494e33708d954171bb9f017ef12329",
+  "expected": "e537d05f7d2a00b1a0f07e6f233dfaa68e494e33708d954171bb9f017ef12329",
+  "equal": true
+ },
+ "accurate": {
+  "actions_tensor_sha256": "9348a3f2696dffee1532449493b88979bf20c408c7071c4e65bc9307a3de7576",
+  "record_actions_tensor_sha256": "9348a3f2696dffee1532449493b88979bf20c408c7071c4e65bc9307a3de7576",
+  "record_file_sha256": "371addaab04907df8182116e60b80adddc2d6cd264a206de9c73eeecd10a9459",
+  "equal_record_actions_latents_taps": true
+ },
+ "verdict": "PASS"
+}

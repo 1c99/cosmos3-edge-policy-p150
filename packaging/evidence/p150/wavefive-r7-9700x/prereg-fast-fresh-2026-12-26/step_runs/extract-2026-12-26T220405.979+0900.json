@@ -1,0 +1,12 @@
+{
+ "step": "extract",
+ "stamp": "2026-12-26T220405.979+0900",
+ "try": 1,
+ "anchor": "f7e04106a956dd583f35d90b92e0d01c57981819",
+ "started": "2026-12-26T22:04:05.979+09:00",
+ "samples": 16,
+ "status": "complete",
+ "reason": null,
+ "finished": "2026-12-26T22:04:07.164+09:00",
+ "folder": "samples"
+}

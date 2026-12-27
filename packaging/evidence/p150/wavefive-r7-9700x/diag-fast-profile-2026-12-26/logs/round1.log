@@ -1,0 +1,24 @@
+2026-12-26T05:23:28+09:00 start commit 4c469fcbd8b5944d27c373f44039f008469d434b dirty=2
+4fb775363eb7cc627bd7f9c1486f5363ff234dd5490fb766ff901ebbcd51e923  dev/fast_profile_diag.py
+The config attributes {'clip_output': False} were passed to AutoencoderKLWan, but are not expected and will be ignored. Please verify your config.json configuration file.
+{"variant": "both:all", "s": 41.0, "fails": [], "equal_record": {"fast": false, "accurate": true}}
+{"variant": "fast", "s": 29.8, "fails": ["gate/und_kv_l13_pcc", "gate/und_kv_l27_pcc", "gate/gripper_abs_err", "heldout/und_kv_l13_pcc", "heldout/und_kv_l27_pcc"], "equal_record": {"fast": true, "accurate": false}}
+{"variant": "both:matmul_hifi4", "s": 33.2, "fails": ["gate/und_kv_l13_pcc", "gate/und_kv_l27_pcc", "heldout/und_kv_l13_pcc", "heldout/und_kv_l27_pcc"], "equal_record": {"fast": false, "accurate": false}}
+{"variant": "both:sdpa_hifi4", "s": 33.5, "fails": ["gate/und_kv_l13_pcc", "gate/und_kv_l27_pcc", "heldout/und_kv_l13_pcc", "heldout/und_kv_l27_pcc"], "equal_record": {"fast": false, "accurate": false}}
+{"variant": "both:exp_exact", "s": 36.8, "fails": ["gate/und_kv_l13_pcc", "gate/und_kv_l27_pcc", "gate/velocity_video_pcc", "heldout/und_kv_l13_pcc", "heldout/und_kv_l27_pcc"], "equal_record": {"fast": false, "accurate": false}}
+{"variant": "both:rope_fp32", "s": 33.5, "fails": ["gate/und_kv_l13_pcc", "gate/und_kv_l27_pcc", "heldout/und_kv_l13_pcc", "heldout/und_kv_l27_pcc"], "equal_record": {"fast": false, "accurate": false}}
+{"variant": "und:all", "s": 30.1, "fails": ["gate/velocity_video_pcc"], "equal_record": {"fast": false, "accurate": false}}
+{"variant": "gen:all", "s": 41.2, "fails": ["gate/und_kv_l13_pcc", "gate/und_kv_l27_pcc", "heldout/und_kv_l13_pcc", "heldout/und_kv_l27_pcc"], "equal_record": {"fast": false, "accurate": false}}
+{"variant": "und:matmul_hifi4", "s": 29.8, "fails": ["gate/und_kv_l13_pcc", "gate/und_kv_l27_pcc", "gate/velocity_video_pcc", "gate/gripper_abs_err", "heldout/und_kv_l13_pcc", "heldout/und_kv_l27_pcc"], "equal_record": {"fast": false, "accurate": false}}
+{"variant": "und:sdpa_hifi4", "s": 29.9, "fails": ["gate/und_kv_l13_pcc", "gate/und_kv_l27_pcc", "heldout/und_kv_l13_pcc", "heldout/und_kv_l27_pcc"], "equal_record": {"fast": false, "accurate": false}}
+{"variant": "und:exp_exact", "s": 29.9, "fails": ["gate/und_kv_l13_pcc", "gate/und_kv_l27_pcc", "gate/velocity_video_pcc", "heldout/und_kv_l13_pcc", "heldout/und_kv_l27_pcc"], "equal_record": {"fast": false, "accurate": false}}
+{"variant": "und:rope_fp32", "s": 30.2, "fails": ["gate/und_kv_l13_pcc", "gate/und_kv_l27_pcc", "gate/velocity_video_pcc", "gate/gripper_abs_err", "heldout/und_kv_l13_pcc", "heldout/und_kv_l27_pcc"], "equal_record": {"fast": false, "accurate": false}}
+{"variant": "und:all-matmul_hifi4", "s": 30.3, "fails": ["gate/und_kv_l13_pcc", "gate/und_kv_l27_pcc", "gate/velocity_video_pcc", "heldout/und_kv_l13_pcc", "heldout/und_kv_l27_pcc"], "equal_record": {"fast": false, "accurate": false}}
+{"variant": "und:all-sdpa_hifi4", "s": 30.2, "fails": ["gate/velocity_video_pcc", "gate/gripper_abs_err"], "equal_record": {"fast": false, "accurate": false}}
+{"variant": "und:all-exp_exact", "s": 30.2, "fails": ["gate/und_kv_l13_pcc", "gate/und_kv_l27_pcc", "gate/velocity_video_pcc", "heldout/und_kv_l13_pcc", "heldout/und_kv_l27_pcc"], "equal_record": {"fast": false, "accurate": false}}
+{"variant": "und:all-rope_fp32", "s": 29.9, "fails": ["gate/velocity_video_pcc", "gate/gripper_abs_err"], "equal_record": {"fast": false, "accurate": false}}
+{"variant": "gen:matmul_hifi4", "s": 33.2, "fails": ["gate/und_kv_l13_pcc", "gate/und_kv_l27_pcc", "heldout/und_kv_l13_pcc", "heldout/und_kv_l27_pcc"], "equal_record": {"fast": false, "accurate": false}}
+{"variant": "gen:sdpa_hifi4", "s": 30.6, "fails": ["gate/und_kv_l13_pcc", "gate/und_kv_l27_pcc", "heldout/und_kv_l13_pcc", "heldout/und_kv_l27_pcc"], "equal_record": {"fast": false, "accurate": false}}
+{"variant": "gen:exp_exact", "s": 33.6, "fails": ["gate/und_kv_l13_pcc", "gate/und_kv_l27_pcc", "gate/velocity_video_pcc", "heldout/und_kv_l13_pcc", "heldout/und_kv_l27_pcc"], "equal_record": {"fast": false, "accurate": false}}
+{"variant": "gen:rope_fp32", "s": 33.1, "fails": ["gate/und_kv_l13_pcc", "gate/und_kv_l27_pcc", "gate/velocity_video_pcc", "heldout/und_kv_l13_pcc", "heldout/und_kv_l27_pcc"], "equal_record": {"fast": false, "accurate": false}}
+2026-12-26T05:34:41+09:00 rc=0

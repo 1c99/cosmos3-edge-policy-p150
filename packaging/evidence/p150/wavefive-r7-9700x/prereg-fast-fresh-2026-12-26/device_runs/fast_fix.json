@@ -1,0 +1,112 @@
+{
+ "prereg": "docs/PREREG_FAST_FRESH_2026-12-26.md",
+ "freeze_commit": "05ac683c0da4477d26a5d386b49490fdf0543e0d",
+ "reviewed_commit": "f817c235288e88bfc2667e6d79d3934e11911629",
+ "anchor": "2a7849ffb1d7b39f57030b768d0ac98a65b447a1",
+ "tool_head": "2a7849ffb1d7b39f57030b768d0ac98a65b447a1",
+ "tool_code_tree": "2f4b8edc1dce4bfad1367a22e8e9ab46648a906f",
+ "clone": "~/diag/cosmos3-fast",
+ "clone_head": "2a7849ffb1d7b39f57030b768d0ac98a65b447a1",
+ "clone_code_tree": "2f4b8edc1dce4bfad1367a22e8e9ab46648a906f",
+ "sample_manifest_sha256": "8df0121f35ad445c6d88e8f71fcac49392871d6edc44e95843032af9aeb18c68",
+ "ref_manifest_sha256": "8de157086d6eb3ad165e1f7a9331c88d479cccfeb0151a10142b705290fdc07f",
+ "tt_metal": {
+  "home": "~/tt-metal",
+  "head": "18b718f8cc9c9f15ecec754e28489d1dc915dd81",
+  "dirty": false
+ },
+ "python": {
+  "executable": "~/tt-metal/python_env/bin/python",
+  "version": "3.12.12",
+  "venv": "~/tt-metal/python_env"
+ },
+ "env": {
+  "TT_METAL_HOME": "~/tt-metal",
+  "TT_DISPATCH_CORE_TYPE": "worker",
+  "TT_LOGGER_LEVEL": "error"
+ },
+ "nice": 10,
+ "card_lock": "~/.p150.lock",
+ "tag": "fast_fix",
+ "profile": "fast",
+ "side": "fix",
+ "stamp": "2026-12-27T053736.342+0900",
+ "attempt": 1,
+ "note": null,
+ "timeout_s": 3600,
+ "cmds": {
+  "seen": [
+   "~/diag/cosmos3-fast/code/scripts/e2e_device.py",
+   "--samples",
+   "~/data/cosmos3-edge-policy-p150/fresh-2026-12-26/device/fast_fix.partial/seen_samples",
+   "--out",
+   "~/data/cosmos3-edge-policy-p150/fresh-2026-12-26/device/fast_fix.partial/seen",
+   "--profile",
+   "fast",
+   "--mode",
+   "eager",
+   "--cache",
+   "~/data/cosmos3-edge-policy-p150/ttnn_cache/fast",
+   "--splits",
+   "seen"
+  ],
+  "fresh": [
+   "~/diag/cosmos3-fast/code/scripts/e2e_device.py",
+   "--samples",
+   "~/data/cosmos3-edge-policy-p150/fresh-2026-12-26/samples",
+   "--out",
+   "~/data/cosmos3-edge-policy-p150/fresh-2026-12-26/device/fast_fix.partial",
+   "--profile",
+   "fast",
+   "--mode",
+   "eager",
+   "--cache",
+   "~/data/cosmos3-edge-policy-p150/ttnn_cache/fast",
+   "--splits",
+   "fresh_a",
+   "fresh_b"
+  ]
+ },
+ "cache": "~/data/cosmos3-edge-policy-p150/ttnn_cache/fast",
+ "cache_before": {
+  "files": 421,
+  "bytes": 5652805504,
+  "listing_sha256": "0a79f751deb91a22e3b9dc2b1a23858da8efd9b4848f6c6ed47176945f02d7b1"
+ },
+ "started": "2026-12-27T05:37:36.342+09:00",
+ "rc_seen": 0,
+ "seen_actions_tensor_sha256": "e537d05f7d2a00b1a0f07e6f233dfaa68e494e33708d954171bb9f017ef12329",
+ "fresh_started": "2026-12-27T05:37:52.471+09:00",
+ "rc": 0,
+ "seen_expected": "e537d05f7d2a00b1a0f07e6f233dfaa68e494e33708d954171bb9f017ef12329",
+ "status": "complete",
+ "end_class": "complete",
+ "retry_eligible": false,
+ "reason": "rc_seen 0, rc 0, 16 of 16 fresh outputs",
+ "hang_line": null,
+ "outputs": {
+  "droid_000020_0091.pt": "356415d38bd7c58a200c3198cc49bb5fde0bf941b515bcae4bc868b90d22112a",
+  "droid_000021_0078.pt": "13d2323b948fffd5888f97bde7ef17b95a440473ac0a08214931245d949d81df",
+  "droid_000022_0278.pt": "b7b8dc9cba85db6a7626c0046f759beec289058b6bd94712d71ff845273fdd46",
+  "droid_000023_0056.pt": "7294cc67c69fd4c84f6bc95bb695cad8fc5628f8564bebfd4b44db6070b599e6",
+  "droid_000025_0074.pt": "dd056454997295588a6e9d8562141117c1e598a4eec652c0e587b898d8ee4c6a",
+  "droid_000026_0091.pt": "0515b7268bdf9ed36091b7d357952e09cd52fe2372dbbb18ac718d5fb827bf78",
+  "droid_000027_0098.pt": "30d914e02d4b8cc2e3f7cc3d6b2ff2cc61085d3bc63d3912d4203b0b4efd8852",
+  "droid_000028_0069.pt": "481ae49872d9a6e26489a0147fa42d2604c0d7e481d59c768a342114d29ca6ad",
+  "droid_000030_0033.pt": "062cfa574be0b559c418ff06a8525354419ca3cdc58cb5167339f2ee8998c812",
+  "droid_000031_0237.pt": "1ef93ed4848d8b6fb82a69a6aa0ff4f875954e331b7795556afeae88d3f90cea",
+  "droid_000032_0037.pt": "7a90bf6da8aadb7b7a723a5b79ce6eee195a3d372e65995e85e384f0564f89eb",
+  "droid_000035_0154.pt": "956fcabdc756efc819566ab9603dd794396a280323ae58f13f84a67ad06a130e",
+  "droid_000036_0034.pt": "2701bb21c54b45386b8f6738ae54b2abc978553008b2bacfb3d2c93296a4d1fb",
+  "droid_000037_0053.pt": "8cbb9452b716c392d77d15ab33015a689b7a9aa3b4cd54de2705fa8a55936de1",
+  "droid_000038_0121.pt": "59c347ff2c71c2f36c9e3d3f3a27d0cfa926829e4486dede1cb03951078b3908",
+  "droid_000039_0146.pt": "8a71802d5d67080cd8ed9aa38aa8156f6026bc0d17d39aca0f84c3c088848048"
+ },
+ "finished": "2026-12-27T05:38:53.670+09:00",
+ "cache_after": {
+  "files": 421,
+  "bytes": 5652805504,
+  "listing_sha256": "0a79f751deb91a22e3b9dc2b1a23858da8efd9b4848f6c6ed47176945f02d7b1"
+ },
+ "folder": "fast_fix"
+}

@@ -1,0 +1,126 @@
+{
+ "prereg": "docs/PREREG_FAST_FRESH_2026-12-26.md section 2 (pre-freeze checks; decide nothing about H)",
+ "sample": "droid_000001_0088",
+ "tool_head": "fbf731d5bda78f970b1327ed08fe357135b59d1b",
+ "tool_code_tree": "2ed559cae6bbc20cb7b8f0c2b42fc7295b213740",
+ "clone_head": "4c469fcbd8b5944d27c373f44039f008469d434b",
+ "clone_code_tree": "5617128dd8ada4eea67bde51b4cce00ef0196bc5",
+ "base_code_tree": "5617128dd8ada4eea67bde51b4cce00ef0196bc5",
+ "tt_metal": {
+  "home": "~/tt-metal",
+  "head": "18b718f8cc9c9f15ecec754e28489d1dc915dd81",
+  "dirty": false
+ },
+ "python": {
+  "executable": "~/tt-metal/python_env/bin/python",
+  "version": "3.12.12",
+  "venv": "~/tt-metal/python_env"
+ },
+ "env": {
+  "TT_METAL_HOME": "~/tt-metal",
+  "TT_DISPATCH_CORE_TYPE": "worker",
+  "TT_LOGGER_LEVEL": "error",
+  "HF_HUB_OFFLINE": "1"
+ },
+ "started": "2026-12-26T08:52:37.081+09:00",
+ "rc": {
+  "fast": 0,
+  "accurate": 0
+ },
+ "cache": {
+  "fast": {
+   "before": {
+    "files": 421,
+    "bytes": 5652805504,
+    "listing_sha256": "0a79f751deb91a22e3b9dc2b1a23858da8efd9b4848f6c6ed47176945f02d7b1"
+   },
+   "after": {
+    "files": 421,
+    "bytes": 5652805504,
+    "listing_sha256": "0a79f751deb91a22e3b9dc2b1a23858da8efd9b4848f6c6ed47176945f02d7b1"
+   }
+  },
+  "accurate": {
+   "before": {
+    "files": 421,
+    "bytes": 5652805504,
+    "listing_sha256": "0a79f751deb91a22e3b9dc2b1a23858da8efd9b4848f6c6ed47176945f02d7b1"
+   },
+   "after": {
+    "files": 421,
+    "bytes": 5652805504,
+    "listing_sha256": "0a79f751deb91a22e3b9dc2b1a23858da8efd9b4848f6c6ed47176945f02d7b1"
+   }
+  }
+ },
+ "cmds": {
+  "fast": [
+   "flock",
+   "-n",
+   "-E",
+   "75",
+   "~/.p150.lock",
+   "timeout",
+   "1500",
+   "nice",
+   "-n",
+   "10",
+   "~/tt-metal/python_env/bin/python",
+   "~/diag/c3-base-seen/code/scripts/e2e_device.py",
+   "--samples",
+   "~/diag/base-seen/run1/seen_samples",
+   "--out",
+   "~/diag/base-seen/run1/seen",
+   "--profile",
+   "fast",
+   "--mode",
+   "eager",
+   "--cache",
+   "~/data/cosmos3-edge-policy-p150/ttnn_cache/fast",
+   "--splits",
+   "seen"
+  ],
+  "accurate": [
+   "flock",
+   "-n",
+   "-E",
+   "75",
+   "~/.p150.lock",
+   "timeout",
+   "1500",
+   "nice",
+   "-n",
+   "10",
+   "~/tt-metal/python_env/bin/python",
+   "~/diag/c3-base-seen/code/scripts/e2e_device.py",
+   "--samples",
+   "~/diag/base-seen/run1/seen_samples",
+   "--out",
+   "~/diag/base-seen/run1/seen",
+   "--profile",
+   "accurate",
+   "--mode",
+   "eager",
+   "--cache",
+   "~/data/cosmos3-edge-policy-p150/ttnn_cache/accurate",
+   "--splits",
+   "seen"
+  ]
+ },
+ "verdict": "PASS",
+ "fast_base": {
+  "actions_tensor_sha256": "08976e8116cd0b3dc4297bac7db3bfcff304c7b000328feecf4cb2a62c135c4e",
+  "pinned": "08976e8116cd0b3dc4297bac7db3bfcff304c7b000328feecf4cb2a62c135c4e",
+  "record_file_sha256": "244cecbe532894ad63cc07da835b03eb84a51d6509eb46af602a683d2a7753a9",
+  "equal_record_actions_latents_taps": true,
+  "equal_pin": true
+ },
+ "accurate_base": {
+  "actions_tensor_sha256": "9348a3f2696dffee1532449493b88979bf20c408c7071c4e65bc9307a3de7576",
+  "pinned": "9348a3f2696dffee1532449493b88979bf20c408c7071c4e65bc9307a3de7576",
+  "record_file_sha256": "371addaab04907df8182116e60b80adddc2d6cd264a206de9c73eeecd10a9459",
+  "equal_record_actions_latents_taps": true,
+  "equal_pin": true
+ },
+ "finished": "2026-12-26T08:53:00.921+09:00"
+}

@@ -1,0 +1,25 @@
+BLOCK r1 A start 15:48:03 load1=2.18 ram_lock=0 world_bf16=inactive
+BLOCK r1 A end 15:48:46 rc=0 load1=3.14
+BLOCK r1 B start 15:48:46 load1=3.14 ram_lock=0 world_bf16=inactive
+BLOCK r1 B end 15:49:23 rc=0 load1=5.47
+BLOCK r1 C start 15:49:23 load1=5.47 ram_lock=0 world_bf16=inactive
+BLOCK r1 C end 15:50:11 rc=0 load1=4.84
+BLOCK r2 C start 15:50:11 load1=4.84 ram_lock=0 world_bf16=inactive
+BLOCK r2 C end 15:50:57 rc=0 load1=4.43
+BLOCK r2 B start 15:50:57 load1=4.43 ram_lock=0 world_bf16=inactive
+BLOCK r2 B end 15:51:34 rc=0 load1=3.70
+BLOCK r2 A start 15:51:34 load1=3.70 ram_lock=0 world_bf16=inactive
+BLOCK r2 A end 15:52:13 rc=0 load1=4.28
+BLOCK r3 A start 15:52:13 load1=4.28 ram_lock=0 world_bf16=inactive
+BLOCK r3 A end 15:52:52 rc=0 load1=3.88
+BLOCK r3 B start 15:52:52 load1=3.88 ram_lock=0 world_bf16=inactive
+BLOCK r3 B end 15:53:30 rc=0 load1=3.61
+BLOCK r3 C start 15:53:30 load1=3.61 ram_lock=0 world_bf16=inactive
+BLOCK r3 C end 15:54:16 rc=0 load1=4.49
+BLOCK r4 C start 15:54:16 load1=4.49 ram_lock=0 world_bf16=inactive
+BLOCK r4 C end 15:55:02 rc=0 load1=3.75
+BLOCK r4 B start 15:55:02 load1=3.75 ram_lock=0 world_bf16=inactive
+BLOCK r4 B end 15:55:40 rc=0 load1=3.04
+BLOCK r4 A start 15:55:40 load1=3.04 ram_lock=0 world_bf16=inactive
+BLOCK r4 A end 15:56:19 rc=0 load1=3.87
+SPEEDDONE 15:56:19

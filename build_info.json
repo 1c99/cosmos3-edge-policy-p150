@@ -1,10 +1,10 @@
 {
  "schema": "tt-medical-build-info/1",
  "bundle": "cosmos3-edge-policy-p150",
- "recorded_at": "2026-12-23T01:13:27Z",
+ "recorded_at": "2026-12-27T08:44:25Z",
  "image": null,
  "image_status": "not built: tt-model package --container needs amd64 Docker; not run",
- "code_sha256": "e732eca4358a756f024454651db54fa41f0b0186003ae41571f43a2a4562f6de",
+ "code_sha256": "2db3d44089685bcb8374bd9b38ed267c9dc25e09286bdb134ffe5a0bc29a2292",
  "tt_metal": {
   "sha": "18b718f8cc9c9f15ecec754e28489d1dc915dd81",
   "describe": "v0.81.0-rc1",

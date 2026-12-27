@@ -1,0 +1,27 @@
+{
+ "role": "manifest",
+ "anchor": "490277495f5b3d26640653c8c55eab1579a79f2e",
+ "sample_manifest_sha256": "8df0121f35ad445c6d88e8f71fcac49392871d6edc44e95843032af9aeb18c68",
+ "freeze_commit": "05ac683c0da4477d26a5d386b49490fdf0543e0d",
+ "tool_head": "490277495f5b3d26640653c8c55eab1579a79f2e",
+ "tool_code_tree": "2f4b8edc1dce4bfad1367a22e8e9ab46648a906f",
+ "python": {
+  "executable": "~/data/cosmos3-edge-policy-p150/refenv/bin/python",
+  "version": "3.12.12",
+  "venv": ""
+ },
+ "cmd": [
+  "~/diag/cosmos3-fast/code/scripts/make_refs.py",
+  "--samples",
+  "~/data/cosmos3-edge-policy-p150/fresh-2026-12-26/samples",
+  "--out",
+  "~/data/cosmos3-edge-policy-p150/fresh-2026-12-26/refs",
+  "--manifest",
+  "--write",
+  "~/data/cosmos3-edge-policy-p150/fresh-2026-12-26/reference_manifest.v2-2026-12-27T053639.916+0900.json"
+ ],
+ "started": "2026-12-27T05:36:39.916+09:00",
+ "rc": 0,
+ "finished": "2026-12-27T05:36:40.966+09:00",
+ "ref_manifest_sha256": "8de157086d6eb3ad165e1f7a9331c88d479cccfeb0151a10142b705290fdc07f"
+}
