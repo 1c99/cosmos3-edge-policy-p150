@@ -26,3 +26,39 @@ Data
   56b622ac23335c2bb5909e1e3c72416033c65acf), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). The frames are
   unchanged; the state is read from the episode's parquet file. media/ATTRIBUTION.md covers the rendered demo still.
   The repository holds no patient data.
+
+Adapted code and upstream NOTICE files (Apache-2.0 section 4(d))
+
+Files here that are adapted from another project, each with the original's own copyright line:
+
+  code/tt_cosmos3_policy/_vendor/tt_med_common/vit.py: from tt-metal models/experimental/depth_anything_v2/tt/model_def.py: "SPDX-FileCopyrightText: © 2025 Tenstorrent AI ULC"
+  code/tt_cosmos3_policy/reference/twin.py: from diffusers 0.43.0 src/diffusers/models/transformers/transformer_cosmos3.py: "Copyright 2025 The NVIDIA Team and The HuggingFace Team. All rights reserved."
+  code/tt_cosmos3_policy/tt/model.py: from diffusers 0.43.0 src/diffusers/models/transformers/transformer_cosmos3.py: "Copyright 2025 The NVIDIA Team and The HuggingFace Team. All rights reserved."
+  code/tt_cosmos3_policy/host/embed.py: from diffusers 0.43.0 src/diffusers/models/transformers/transformer_cosmos3.py: "Copyright 2025 The NVIDIA Team and The HuggingFace Team. All rights reserved."
+  code/tt_cosmos3_policy/host/sampler.py: from diffusers 0.43.0 src/diffusers/pipelines/cosmos/pipeline_cosmos3_omni.py: "Copyright 2025 The NVIDIA Team and The HuggingFace Team. All rights reserved."
+  code/tt_cosmos3_policy/host/request.py: from diffusers 0.43.0 src/diffusers/pipelines/cosmos/pipeline_cosmos3_omni.py: "Copyright 2025 The NVIDIA Team and The HuggingFace Team. All rights reserved."; NVIDIA cosmos-framework (OpenMDW-1.1), per its NOTICE: "Copyright (c) 2025-2026 NVIDIA CORPORATION & AFFILIATES."
+  code/tt_cosmos3_policy/host/vae2d.py: from diffusers 0.43.0 src/diffusers/models/autoencoders/autoencoder_kl_wan.py: "Copyright 2025 The Wan Team and The HuggingFace Team. All rights reserved."
+
+tt-metal's NOTICE (18b718f8):
+
+  Copyright 2026 Tenstorrent USA, Inc.
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+
+The rest of tt-metal's NOTICE covers LLVM-derived files and third-party build dependencies that this repository does not include.
+
+NVIDIA cosmos-framework's NOTICE, the lines that pertain:
+
+  Cosmos
+
+  Copyright (c) 2025-2026 NVIDIA CORPORATION & AFFILIATES.

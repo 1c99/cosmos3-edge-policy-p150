@@ -4,6 +4,8 @@ All notable changes to this port are listed here, per [Keep a Changelog](https:/
 
 ## [Unreleased]
 
+- docs: NOTICE now carries tt-metal's NOTICE lines and the adapted files' copyright lines (Apache-2.0 section
+  4(d)).
 - The `test` extra installs the server packages its host tests import, so CI runs them.
 - Docs wording only: the machine the numbers were measured on is now called "the test PC". No code, number or link changed.
 
