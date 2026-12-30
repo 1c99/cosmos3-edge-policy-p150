@@ -4,6 +4,13 @@ All notable changes to this port are listed here, per [Keep a Changelog](https:/
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-31
+
+### Changed
+
+- The research-use banner now reads "Research use only. Not for a real robot or any hazardous use."
+  (README, NOTICE, model card). No model or runtime code, number, gate or verdict changed.
+
 ## [0.2.0] - 2026-12-27
 
 The v2 result on record (2026-12-15) stays FAIL: `accurate` 26 of 26 rows, the old `fast` 21 of 26.

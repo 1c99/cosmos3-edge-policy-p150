@@ -1,4 +1,4 @@
-**Research use only. Not a medical device. Not for diagnosis or treatment.**
+**Research use only. Not for a real robot or any hazardous use.**
 
 # Cosmos3-Edge-Policy-DROID on Tenstorrent p150a
 
@@ -87,7 +87,7 @@ one; `accurate` stays the default. Evidence:
 
 ## Limitations
 
-- Not for controlling a robot near people without the safeguards of a real robot stack.
+- Research use only. Not for a real robot or any hazardous use.
 - No robot or simulator rollout ran, so task success was not measured. The check says how close the p150a is to fp32, not how good the policy is.
 - The sampler amplifies small differences. On the held-out observations the worst joint error against fp32 is 15.6 degrees in `accurate` and 21.2 in the old `fast`; the bf16 CPU run is off by up to 71.8.
 - Too slow for a 15 Hz control loop: one chunk covers 2.13 s of motion, and in the 2026-12-15 runs of `accurate` and the old `fast` it took longer than that to compute.

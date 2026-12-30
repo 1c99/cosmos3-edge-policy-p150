@@ -95,8 +95,8 @@ card:
     video of the rollout.
   intended_use: >-
     Research on robot learning: running the released DROID policy on recorded or simulated DROID observations,
-    comparing it with other policies, and studying its actions and imagined rollouts. Not for controlling a robot
-    near people without the safeguards of a real robot stack.
+    comparing it with other policies, and studying its actions and imagined rollouts. Not for a real robot
+    or any hazardous use.
   quickstart: |
     Post the shipped held-out DROID observation to `/predict` on the server port (the client builds the JSON body
     from the three camera PNGs and the sidecar):
@@ -240,8 +240,8 @@ card:
     (`dev/profile_pass.py`). In the 2026-12-15 runs the whole call fits the 6.4 s budget of a 5 Hz control loop in `accurate` and the old `fast`,
     not the 2.13 s of 15 Hz.
   limitations: |
-    - Research use only. Not a medical device, not for diagnosis, and not for any clinical decision.
-    - Not for controlling a robot near people without the safeguards of a real robot stack. NVIDIA describes the
+    - Research use only. Not for a real robot or any hazardous use.
+    - NVIDIA describes the
       DROID policy as experimental and tested in bf16 only. Agreement with the fp32 reference was measured on 16
       observations and says nothing about task success; no robot or simulator rollout ran.
     - The fp32 reference is diffusers 0.43.0's model code with this package's DROID request transform, because
