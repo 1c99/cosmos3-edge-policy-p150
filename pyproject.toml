@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tt-cosmos3-policy"
-version = "0.2.1"
+version = "0.2.2"
 description = "Cosmos3-Edge-Policy-DROID (NVIDIA, a world action model for the DROID robot) on a Tenstorrent Blackhole p150, with an fp32 CPU reference"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.10"
@@ -14,7 +14,7 @@ dependencies = ["torch>=2.4", "transformers>=5.12,<6", "diffusers>=0.38", "numpy
 [project.optional-dependencies]
 server = ["fastapi", "uvicorn", "pydantic>=2"]
 test = ["pytest", "httpx", "fastapi", "uvicorn", "pydantic>=2"]
-data = ["pandas", "pyarrow", "av"]
+data = ["pandas", "pyarrow<26", "av"]   # pyarrow 26 needs NumPy 2
 
 [tool.setuptools.packages.find]
 where = ["code"]

@@ -4,6 +4,25 @@ All notable changes to this port are listed here, per [Keep a Changelog](https:/
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-31
+
+### Fixed
+
+- The `data` extra now installs `pyarrow<26` (26 and later need NumPy 2). Checked on 2026-12-31 on Linux with Python
+  3.12, in clean venvs with the CPU wheels of torch and torchvision installed first and then
+  `uv pip install --python <venv python> -e '.[data]'`: before this change a plain `pyarrow` got 27.0.0 with numpy
+  1.26.4, `import pyarrow` failed with `ImportError: pyarrow requires NumPy 2.0 or newer, found 1.26.4` and pandas could
+  not write a parquet file, while `prepare_droid.py` and `fresh_v2.py` read parquet files; with the pin it got 25.0.1
+  and a parquet file was written and read back.
+
+### Changed
+
+- README and model card, the disclosed deviations D1-D3 of the check pre-registered on 2026-12-26: an internal role word is gone ("a
+  self-set working limit of 7", "its wrapper script was edited", "the hand-off checks"). Only that wording changed; D1, D2
+  and D3 say what they said.
+- `__version__` is 0.2.2, equal to the release tag. `code/tt_cosmos3_policy/__init__.py` is the only file under `code/`
+  that changes.
+
 ## [0.2.1] - 2026-12-31
 
 ### Changed
